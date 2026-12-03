@@ -1,0 +1,16 @@
+# 상장규정 Q&A (설치형 웹앱)
+
+Claude 아티팩트 "상장규정 Q&A"를 서버 없는 PWA로 옮긴 것입니다. 화면·원문(corpus.json)·검색·답변 형식은 아티팩트와 같습니다.
+
+## 바뀐 점
+- AI 답변: 본인 Anthropic API 키로 브라우저에서 `api.anthropic.com`을 직접 호출합니다(`api.js`). 키는 기기의 localStorage에만 저장됩니다.
+- 설정: 메뉴 > 설정 맨 위 "Claude API"에서 키 입력·연결 확인, 모델(Opus 5.5 기본, Sonnet 5.5, Fable 5.2, Haiku 5.5), 노력 수준(낮음/보통/높음)을 고릅니다.
+- 설치·오프라인: `manifest.webmanifest`, `sw.js`. 원문 검색은 오프라인에서도 동작합니다. 제개정 피드는 `schung-pixel/krx-rule-feed`를 그대로 읽습니다.
+- 내려받기: md/zip 내려받기는 브라우저 다운로드로 바꿨습니다.
+
+## 배포
+정적 파일뿐이라 GitHub Pages, Cloudflare Pages 등 어디든 올리면 됩니다. 로컬 확인은 `python3 -m http.server` 후 `http://localhost:8000`.
+
+## 주의
+- 아티팩트에 쌓인 질문 기록은 도메인이 달라 넘어오지 않습니다.
+- API 키가 브라우저에 저장되므로, Console에서 이 앱 전용 키를 만들고 월 사용 한도를 걸어 두시기를 권합니다.
