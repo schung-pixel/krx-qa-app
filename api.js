@@ -172,12 +172,16 @@
     }
   };
 
-  window.claude = {
+  const shim = {
     async use(name){
       if (name === "sample") return sample;
       if (name === "downloads") return downloads;
       return null;
     }
   };
-  window.KQA_API = { MODELS, EFFORTS, getKey, getModel, getEffort, ls, K_KEY, K_MODEL, K_EFFORT, testKey };
+  // 실행 환경 감지: Claude 아티팩트 안에서는 아티팩트 런타임(window.claude, 계정 사용량)을,
+  // 그 밖(GitHub Pages 웹앱)에서는 이 파일의 API 키 경로를 쓴다.
+  const isArtifact = () => !!(window.claude && typeof window.claude.use === "function");
+  window.KQA_RT = () => isArtifact() ? window.claude : shim;
+  window.KQA_API = { MODELS, EFFORTS, getKey, getModel, getEffort, ls, K_KEY, K_MODEL, K_EFFORT, testKey, isArtifact };
 })();

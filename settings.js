@@ -1,7 +1,7 @@
 /* 설정 시트에 Claude API 항목을 덧붙인다(키, 모델, 노력 수준). */
 (function(){
   "use strict";
-  const A = window.KQA_API; if (!A) return;
+  const A = window.KQA_API; if (!A || A.isArtifact()) return; // 아티팩트 안에서는 API 키 설정이 필요 없다
   const sheet = document.getElementById("sh-info"); if (!sheet) return;
   const shb = sheet.querySelector(".shb"); if (!shb) return;
 
