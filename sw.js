@@ -1,5 +1,5 @@
 /* 오프라인 캐시: 앱 파일과 원문(corpus.json)은 캐시 우선, 제개정 피드는 네트워크 우선, Claude API는 캐시하지 않음 */
-const VER = "kqa-v1";
+const VER = "kqa-v2";
 const CORE = ["./", "index.html", "api.js", "settings.js", "manifest.webmanifest", "corpus.json",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
   "vendor/marked.min.js",

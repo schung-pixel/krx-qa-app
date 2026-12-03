@@ -695,7 +695,7 @@ mark{background:var(--mark)}
       <div class="cell info">Claude가 원문을 직접 검색·열람한 뒤 <b>결론 → 근거 조문 → 적용 시점 → 실무 참고 → 쟁점</b> 순으로 답합니다.</div>
       <div class="cell info">답변 속 파란 칩을 누르면 원문이 열립니다. 빨간 ⚠ 칩은 그 답변에서 열람하지 않은 조문, <span class="nv">원문 미확인</span>은 일반 지식으로 보충한 문장입니다.</div>
       <div class="cell info">같은 대화에서 이어서 물으면 앞 문답을 참고합니다. 오른쪽 위 연필 버튼은 새 대화를 시작합니다.</div>
-      <div class="cell info">질문마다 본인 Anthropic API 크레딧이 쓰입니다. 조문 검색은 Claude 없이, 오프라인에서도 동작합니다. API 키, 질문 기록, 별표 조문은 이 기기에만 저장됩니다.</div>
+      <div class="cell info">질문마다 Claude 사용량이 쓰입니다(Claude 앱에서는 계정 사용량, 설치형 웹앱에서는 본인 API 크레딧). 조문 검색은 Claude 없이 동작합니다. 질문 기록과 별표 조문은 기기(또는 앱)별로 따로 저장됩니다.</div>
     </div>
   </div>
 </section>
@@ -2172,12 +2172,12 @@ $("drawer").addEventListener("click", e => {
 /* ---------- 시작 ---------- */
 setTab(store.get("kqa-tab", "ask"), true); renderThread(); load(); loadFeed();
 (async () => {
-  try{ const fn = window.claude?.use ? await window.claude.use("sample") : null; sampleFn = fn || null; }catch(e){ sampleFn = null; }
-  (async () => { try{ const d = window.claude?.use ? await window.claude.use("downloads") : null; if (d){ dlFn = d; if (DOCS.length) renderDocs(); } }catch(e){} })();
+  try{ const fn = await window.KQA_RT().use("sample"); sampleFn = fn || null; }catch(e){ sampleFn = null; }
+  (async () => { try{ const d = await window.KQA_RT().use("downloads"); if (d){ dlFn = d; if (DOCS.length) renderDocs(); } }catch(e){} })();
   samplePending = false; renderThread(); if (tab === "notice") renderNotice();
 })();
 })();
 </script>
 <script src="settings.js"></script>
-<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
+<script>if ("serviceWorker" in navigator && !(window.KQA_API && window.KQA_API.isArtifact())) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body></html>
