@@ -1,5 +1,5 @@
-/* 오프라인 캐시: 앱 파일과 원문(corpus.json)은 캐시 우선, 제개정 피드는 네트워크 우선, Claude API는 캐시하지 않음 */
-const VER = "kqa-v2";
+/* 오프라인 캐시: 앱 파일과 원문(corpus.json)은 캐시 우선, 제개정 피드와 수록 외 법령 조회는 네트워크 우선, Claude API는 캐시하지 않음 */
+const VER = "kqa-v3";
 const CORE = ["./", "index.html", "api.js", "settings.js", "manifest.webmanifest", "corpus.json",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
   "vendor/marked.min.js",
@@ -15,7 +15,7 @@ self.addEventListener("fetch", e => {
   const req = e.request; if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.hostname === "api.anthropic.com") return;
-  if (url.hostname === "raw.githubusercontent.com"){
+  if (url.hostname === "raw.githubusercontent.com" || url.hostname === "cdn.jsdelivr.net"){
     e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(VER).then(x => x.put(req, c)); return r; }).catch(() => caches.match(req)));
     return;
   }

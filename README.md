@@ -7,6 +7,7 @@ Claude 아티팩트 "상장규정 Q&A"를 서버 없는 PWA로 옮긴 것입니�
 - 설정: 메뉴 > 설정 맨 위 "Claude API"에서 키 입력·연결 확인, 모델(Opus 5.5 기본, Sonnet 5.5, Fable 5.2, Haiku 5.5), 노력 수준(낮음/보통/높음)을 고릅니다.
 - 설치·오프라인: `manifest.webmanifest`, `sw.js`. 원문 검색은 오프라인에서도 동작합니다. 제개정 피드는 `schung-pixel/krx-rule-feed`를 그대로 읽습니다.
 - 내려받기: md/zip 내려받기는 브라우저 다운로드로 바꿨습니다.
+- 수록 외 법령 조회: 앱에 없는 법률, 시행령, 시행규칙은 Claude가 `lookup_law` 도구로 공개 법령 저장소 legalize-kr(법제처 국가법령정보 원문의 비공식 미러)에서 필요한 조문만 받아 읽고, 답변에 "(수록 외 조회)"로 표시합니다. 온라인일 때만 동작하며 서버와 인증키가 필요 없습니다. 아티팩트 화면에서는 다른 호스트 호출이 막혀 있어 이 도구를 쓰지 않습니다.
 
 ## 배포
 정적 파일뿐이라 GitHub Pages, Cloudflare Pages 등 어디든 올리면 됩니다. 로컬 확인은 `python3 -m http.server` 후 `http://localhost:8000`.
