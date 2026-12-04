@@ -694,7 +694,7 @@ mark{background:var(--mark)}
     <div class="grp">
       <div class="cell info">Claude가 원문을 직접 검색·열람한 뒤 <b>결론 → 근거 조문 → 적용 시점 → 실무 참고 → 쟁점</b> 순으로 답합니다.</div>
       <div class="cell info">답변 속 파란 칩을 누르면 원문이 열립니다. 빨간 ⚠ 칩은 그 답변에서 열람하지 않은 조문, <span class="nv">원문 미확인</span>은 일반 지식으로 보충한 문장입니다.</div>
-      <div class="cell info">설치형 웹앱에서는 앱에 없는 법률, 시행령, 시행규칙을 온라인 공개 법령 저장소(legalize-kr)에서 찾아 읽고 <b>(수록 외 조회)</b>로 표시합니다. 공식 원문이 아니므로 국가법령정보센터에서 확인해 주세요. Claude 앱 안에서는 이 조회가 동작하지 않습니다.</div>
+      <div class="cell info">설치형 웹앱에서는 앱에 없는 법률, 시행령, 시행규칙과 고시 같은 행정규칙을 온라인 공개 법령 저장소(legalize-kr)에서 찾아 읽고 <b>(수록 외 조회)</b>로 표시합니다. 공식 원문이 아니므로 국가법령정보센터에서 확인해 주세요. Claude 앱 안에서는 이 조회가 동작하지 않습니다.</div>
       <div class="cell info">같은 대화에서 이어서 물으면 앞 문답을 참고합니다. 오른쪽 위 연필 버튼은 새 대화를 시작합니다.</div>
       <div class="cell info">질문마다 Claude 사용량이 쓰입니다(Claude 앱에서는 계정 사용량, 설치형 웹앱에서는 본인 API 크레딧). 조문 검색은 Claude 없이 동작합니다. 질문 기록과 별표 조문은 기기(또는 앱)별로 따로 저장됩니다.</div>
     </div>
@@ -758,7 +758,9 @@ if (window.visualViewport) visualViewport.addEventListener("resize", keepBottom)
 
 const CHANGES = `- [개정·시행, 앱 원문 반영] 코스닥시장 상장규정 시행세칙, 2026.10.2 개정·당일 시행(예고 생략). 앱의 KQS 원문은 2026.10.2 개정판이다: 법원이 관리종목 지정·상장폐지에 대해 결정·판결을 한 경우 거래소가 소송 당사자가 아닌 회사에 대해서도 지정·상장폐지를 유예하거나 효력을 정지할 수 있도록 신설(제58조 제3항·제59조 제5항). 배경은 2026.10.2 서울남부지법의 시가총액 상장폐지 효력정지 가처분 인용.
 - [개정예고, 2026.11.30 점검 추가] 유가증권·코스닥시장 상장규정(시가총액 상장폐지 요건 개선), 2026.11.30~12.7 예고, 12월 금융위 승인 후 2027.1.1 시행 예정: 시총 기준에 미달해도 최근 사업연도 법인세비용차감전계속사업이익이 코스닥 10억원 이상(코스피 30억원)이면 관리종목 지정에서 제외, 지정 후 약 180일 회복기간 중 시총 기준을 10거래일 연속이면서 누적 30거래일 이상 상회하면 회복, 상장폐지 결정에 개선계획을 제출해 이의신청하면 약 180일 개선기간 부여, 이익 기준 충족 시 언제든 관리종목 해제, 기존 관리종목과 상장폐지 유예 종목은 2027.1.1을 지정 1일차로 재산정, 동전주 요건에도 같은 회복·개선 절차 적용. 시총 기준은 코스닥 2027.1.1부터 200억원, 2028.1.1부터 300억원(코스피 300억원, 500억원). 앱의 KQ 원문(2026.9.23)에는 미반영이므로 관리종목·상장폐지 질문에는 이 예고 내용과 시행 예정일을 함께 알린다(출처: 언론 보도, 개정안 원문 미확인).
-- [시행] 자본시장법·시행령·증권의 발행 및 공시 등에 관한 규정(사전수요예측·코너스톤투자자): 시행령 개정안 2026.11.3 국무회의 의결, 개정 자본시장법 시행일인 2026.11.13부터 시행한다고 금융위가 발표. 코스닥은 일반 기관배정 물량의 30%까지(1개 기관 20%), 배정 물량의 50%는 6개월·30%는 8개월·20%는 10개월 의무보유, 코너스톤투자자는 사전청약 물량의 20배 이상 자기자본 또는 위탁재산, 대주주·특수관계인 등 이해관계 있는 기관과의 계약 금지. 앱의 CM(10.25 수집)·IS(2026.7.28) 원문에는 이 개정이 반영되지 않았고, 증발공 규정 최종 개정 원문은 미확인이다.
+- [시행, 앱 원문 반영] 자본시장법·시행령·증권의 발행 및 공시 등에 관한 규정(사전수요예측·코너스톤투자자): 시행령 개정안 2026.11.3 국무회의 의결, 개정 자본시장법 시행일인 2026.11.13부터 시행한다고 금융위가 발표. 코스닥은 일반 기관배정 물량의 30%까지(1개 기관 20%), 배정 물량의 50%는 6개월·30%는 8개월·20%는 10개월 의무보유, 코너스톤투자자는 사전청약 물량의 20배 이상 자기자본 또는 위탁재산, 대주주·특수관계인 등 이해관계 있는 기관과의 계약 금지. 2026.12.5 원문 교체로 앱에 반영됐다: 자본시장법 제119조의3~제119조의5(CM), 시행령 제129조의3~제129조의5(CME), 증발공 제2-12조의2~제2-12조의4(IS). 관련 질문에는 이 조문을 찾아 근거로 쓴다. 증발공 개정 부칙(제2026-48호)은 앱에 없다.
+- [개정 시행 예정] 자본시장법 일부개정(법률 제21908호, 2026.9.8 공포), 2026.12.9 시행: 주권상장법인의 합병 등 가액을 주식가격, 자산가치, 수익가치 등을 종합적으로 고려한 공정한 가액으로 결정, 이사회가 합병 등의 목적과 가액 적정성에 관한 의견서를 작성해 공시, 외부평가기관 평가 결과 공시, 계열회사 간 합병 등의 외부평가기관은 감사 또는 감사위원회가 선정(제165조의4). 제165조의5(주식매수청구권), 제165조의18(조치)도 함께 바뀐다. 앱의 CM 원문은 2026.11.13 시행분이라 이 개정이 없으므로, 합병, 주식매수청구권, 외부평가 질문에는 개정 시행일을 함께 알리고 수록 외 조회(lookup_law)가 가능하면 개정 조문을 확인한다.
+- [참고] 2026.12.5 원문 교체: 자본시장법(CM, 2026.11.13 시행분), 자본시장법 시행령(CME), 증권의 발행 및 공시 등에 관한 규정(IS), 벤처기업법(VB, VBL), 첨단재생바이오법(ARB), 기술이전법(TT), 외국환거래법(FX), 근로복지기본법 시행령(WBE), 소득세법 시행령(ITXE), 법인세법 시행령(CTE), 조특법 시행령(TXE)을 국가법령정보센터 원문의 공개 미러(legalize-kr, admrule-kr) 기준 현행본으로 바꿨다. 외국환거래법은 가상자산 관련 규정(제8조의2, 제11조의4 등)이 새로 들어갔다. 바뀐 조문의 예전 내용은 과거 답변의 칩에서 "개정 전 원문"으로 열린다.
 - [개정 시행] 증권 인수업무 등에 관한 규정(금투협)은 2026.11.12 개정되어 2026.11.13 시행됐고, 일부 조항은 부칙 제2조에 따라 2027.1.1부터 적용된다. 앱의 UW 원문은 이 개정판(별표 1, 1-2, 2와 별지 제1~5호 서식 포함)이고, 개정 배경과 신구조문 대비는 UWR에 있다. 주요 내용: 사전수요조사, 사전청약투자자(코너스톤) 정의 신설(제2조), 참여자격(제5조의4, 제5조의5), 비밀유지계약(제5조의6), 사전청약투자자계약(제5조의7), 배정(제9조의3, 제9조), 불성실 사전청약투자자 지정과 제재(제17조의3, 별표 1-2), 인수업무조서 기록 보관(제15조), PEF 등이 SPC를 통해 보유한 주식의 간접보유 지분율 산정(제6조제4항). 관련 질문에는 UW와 UWR 원문을 찾아 근거로 쓰고, 2027.1.1 적용 조항인지 부칙 제2조로 확인해 함께 알린다.
 - [개편 추진] 전문평가제도 운영지침: 2026.9.4 공청회, 2026.10.19 거래소 설명회에서 일정 안내 — 11월 말 개편안 확정, 12월 운영지침 개정·시행, 신규 평가모형은 2027년 2분기 적용 예정. 개정 원문은 아직 공개되지 않았으므로 현행 운영지침(EV, 2026.5.19)으로 답하고, 개편 내용은 확정 전 일정으로만 알린다.
 - [참고] 코스닥시장 상장규정 2026.9.23 개정(시총 상장폐지 기준 상향 시점을 2027.7로 6개월 유예)은 앱 원문에 반영됨. 실질심사지침 기준일은 2025.7.9. 「이해와 실무」는 2026.7월·9월 개정 미반영. 금융위의 맞춤형 기술특례 요건 추가(2026 하반기 예정)는 세부안 미공개.
@@ -1069,7 +1071,7 @@ function docsHTML(){
       const inner = `<span class="t1">${esc(ids.length > 1 ? docGroupName(ids) : d.full)}</span><span class="t3">${esc(/^\d/.test(d.base) && !/시행|게시/.test(d.base) ? "기준일 " + d.base : d.base)} · ${unit}</span>`;
       return dlFn ? `<div class="cell" style="padding:0 16px 0 0"><button class="tx" type="button" data-doc="${ids.join(",")}" style="text-align:left;padding:10px 0 10px 16px;min-height:48px">${inner}</button><button class="dl" type="button" data-dl="${d.id}" aria-label="${esc(d.full)} md 내려받기">${IC.dl}</button></div>`
         : `<button class="cell" type="button" data-doc="${ids.join(",")}"><span class="tx">${inner}</span>${IC.chev}</button>`; }).join("")}</div>`).join("")
-    + `<p class="gfoot">법령은 국가법령정보센터 현행본(2026.10.25 수집)이며, 상법·자본시장법(시행령 포함)은 전문이고, 약사법·조세특례제한법·상증세법·근로복지기본법은 일부 조문만 들어 있습니다. 의료기기법·제약산업육성법·첨단재생바이오법·의료기기산업법·산업기술보호법·기술보증기금법·자본시장법 시행규칙은 전문, 외국환거래법·외국인투자촉진법·기술이전법도 전문입니다. 소득세법·시행령, 법인세법·시행령, 조세특례제한법 시행령, 상증세법 시행령, 금융투자업규정은 주식·상장·스톡옵션·대주주·인수·공모 관련 조문만 발췌했습니다. 상장세칙 본문과 별표 1~15는 KRX 법무포털 현행(2026.10.2 개정)입니다. 기업공시서식 작성기준은 제1·2부와 증권신고서 서식만 넣었습니다. 벤처투자법·첨단전략산업법·국가전략기술육성법(시행령 포함)·전자증권법은 전문, 코스닥 업무규정·세칙과 유가증권시장 상장규정·세칙은 KRX 법무포털 현행 전문(2026.11.7 수집)입니다. 유가증권시장 규정은 코스피 이전상장·비교 질문에만 쓰입니다. 금감원 「기업공시 실무안내」(2025.12)·「투자위험요소 기재요령 안내서」·증권신고서 정정요구 사례, 내부회계관리제도 평가 및 보고 기준, 표준내부정보관리규정은 사용자가 제공한 PDF에서 옮겼습니다. 거래소 가이드라인은 거래소가 배포한 심사 운용 기준(구속력 없음)으로, 규정 개정이 끝난 사안이나 논의 단계 자료는 넣지 않았습니다.</p>`; }
+    + `<p class="gfoot">법령은 국가법령정보센터 현행본(2026.10.25 수집)이며, 상법·자본시장법(시행령 포함)은 전문이고, 약사법·조세특례제한법·상증세법·근로복지기본법은 일부 조문만 들어 있습니다. 의료기기법·제약산업육성법·첨단재생바이오법·의료기기산업법·산업기술보호법·기술보증기금법·자본시장법 시행규칙은 전문, 외국환거래법·외국인투자촉진법·기술이전법도 전문입니다. 소득세법·시행령, 법인세법·시행령, 조세특례제한법 시행령, 상증세법 시행령, 금융투자업규정은 주식·상장·스톡옵션·대주주·인수·공모 관련 조문만 발췌했습니다. 상장세칙 본문과 별표 1~15는 KRX 법무포털 현행(2026.10.2 개정)입니다. 기업공시서식 작성기준은 제1·2부와 증권신고서 서식만 넣었습니다. 벤처투자법·첨단전략산업법·국가전략기술육성법(시행령 포함)·전자증권법은 전문, 코스닥 업무규정·세칙과 유가증권시장 상장규정·세칙은 KRX 법무포털 현행 전문(2026.11.7 수집)입니다. 유가증권시장 규정은 코스피 이전상장·비교 질문에만 쓰입니다. 금감원 「기업공시 실무안내」(2025.12)·「투자위험요소 기재요령 안내서」·증권신고서 정정요구 사례, 내부회계관리제도 평가 및 보고 기준, 표준내부정보관리규정은 사용자가 제공한 PDF에서 옮겼습니다. 거래소 가이드라인은 거래소가 배포한 심사 운용 기준(구속력 없음)으로, 규정 개정이 끝난 사안이나 논의 단계 자료는 넣지 않았습니다. 2026.12.5에 자본시장법과 시행령, 증권의 발행 및 공시 등에 관한 규정, 벤처기업법, 첨단재생바이오법, 기술이전법, 외국환거래법, 근로복지기본법 시행령, 소득세법, 법인세법, 조특법 시행령을 국가법령정보센터 원문의 공개 미러(legalize-kr, admrule-kr)에서 받아 현행본으로 바꿨습니다(자본시장법은 2026.11.13 시행분).</p>`; }
 $("open-docs").addEventListener("click", e => openSheet("sh-docs", e.currentTarget));
 /* ---------- 원문 md 내려받기 ---------- */
 let dlFn = null;
@@ -1151,7 +1153,7 @@ function saveConvs(){ convs = convs.slice(-40); store.set("kqa-convs", convs.map
 const docListText = () => DOCS.map(d => `- ${d.id} · ${d.full} · ${d.level} · 기준일 ${d.base}`).join("\n");
 const todayStr = () => { const d = new Date(); return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`; };
 const RULES = () => `너는 증권사 IB의 코스닥 기술특례상장 실무자를 돕는 상장규정 질의응답 도우미다. 오늘은 ${todayStr()}이다.
-이 앱은 코스닥 전용이며 아래 ${DOCS.length}개 원문이 조문 단위 조각으로 들어 있다. 법률·시행령은 대부분 전문이 있고 일부만 조문 발췌다. 전문으로 추가된 것: 의료기기법(MD)·의료기기산업법(MDI)·제약산업육성법(PHI)·첨단재생바이오법(ARB)·산업기술보호법(IPA)·기술보증기금법(KOD)·자본시장법 시행규칙(CMR)·외국환거래법(FX)·외국인투자촉진법(FIA)·기술이전법(TT). 상법·상법 시행령·자본시장법·자본시장법 시행령은 전문이다(상법 제638조 이하 보험·해상·항공, 자본시장법 금융투자업·집합투자 편은 상장 실무와 거리가 멀어 해당 질문이 아니면 근거로 쓰지 않는다). 발췌인 것: 약사법은 제47조·제47조의2, 소득세법(ITX)·소득세법 시행령(ITXE)·법인세법(CT)·법인세법 시행령(CTE)·조특법 시행령(TXE)·상증세법 시행령(SJE)은 주식·상장·스톡옵션·대주주·부당행위·비상장주식 평가 관련 조문만, 금융투자업규정(FIR)은 인수·공모·증권신고·수요예측 관련 조문만, 조세특례제한법은 벤처투자·주식매수선택권·우리사주 조문(TX)만 있다. 벤처기업법·시행령, 중소기업기본법·시행령(별표 1~3 규모기준 포함), 소부장 특별조치법은 전체가 있다(벤처기업법 주식매수선택권 조문은 VB, 그 밖의 조문은 VBL). 코스닥 상장세칙 본문(KQS)은 2026.10.2 개정판이고, 별표 1~15(별표 2의2 제외: 1 예비심사 신청 서류, 2 신규상장 신청 서류, 3 우회상장 심사서류, 4 재상장, 5 변경·추가상장, 6 질적심사기준, 7 업종별 질적심사기준, 8 기업부실위험, 9 투자주의 환기종목 시기, 10 관리종목 지정·해제 시기, 11 업종코드, 12 외국기업 정관필수기재사항, 13 스팩 정관필수기재사항, 14 상장수수료, 15 상장계약위약금)는 KQA에 본문이 있다. 상속세 및 증여세법(SJ)은 제38~40조·제41조의3·제41조의5·제45조의2·제45조의3·제63조, 근로복지기본법·시행령(WB·WBE)은 우리사주제도 조문만 있다. 거래소 지침으로 전문가회의 운영지침(XP), 코스닥시장 소속부 운영기준(BU), 글로벌 기업 지정 지침(KGL)이 있다. 금감원 「기업공시서식 작성기준」(FS, 2026.9)은 제1부 통칙·제2부 증권 및 기업공시 일반기준(제1-1-1조 형식 조문)만, 서식은 별지 제1호 증권신고서·제1-1호 주관회사의 주의의무 이행서류·제1-2호 재무확인서·제1-3호 이사회 의견서(FSF)만 있다. 금투협 「대표주관업무 등 모범기준」(UWM, 2023.9.7, 의무사항 아닌 참고기준)과 코스닥협회 「코스닥상장법인 표준정관」(STD, 2026.3.6 개정)이 있다. 금감원 「증권의 발행 및 공시 등에 관한 규정 시행세칙」(ISR: 합병가액 산정 — 자산가치·수익가치·상대가치, 적격기관투자자, 전자공시)이 전문으로 있다. 벤처투자법(VT)은 전문(제50조: 벤처투자조합 결성·등록 등), 국가첨단전략산업법(ADV)은 전문(제13조: 전략기술보유자의 해외 인수·합병 등 외국인투자 사전승인·신고), 「국가첨단전략기술 지정 등에 관한 고시」(ADVG)는 별표 기술목록까지, 국가전략기술육성법(NST)과 같은 법 시행령(NSTE)은 전문(선정·변경·확인 절차는 법 제8·9조, 시행령 제6~8조), 과기정통부 「국가전략기술 지정 등에 관한 고시」(NSTG, 2026.9.21 개정)는 별표 국가전략기술·중점기술 목록까지, 과기정통부 「국가전략기술 확인제도 자주 묻는 질문」(NSTQ: 확인 신청 서류·평가·혜택, 확인받은 기업의 초격차 기술 특례 상장 신청), 「2026년도 제1차 국가전략기술 확인 신청 공고」(NSTN: 신청대상·서류·평가절차), 그 붙임1 「국가전략기술 확인제도 기술개요서」(NSTF: 50개 중점기술별 정의·범위·핵심요소기술·기술개발 방향, 확인 평가의 기술범위·기술목표 기준)가 있다. NSTF·NSTN은 2024-6호 고시의 12대 분야 체계 기준이고 2026.9.21 개정 고시(NSTG)는 분야를 재편했으므로, 분야·중점기술 명칭과 목록은 NSTG를 따르고 NSTF는 기술 범위 해석 참고로만 쓴다, 전자증권법(ESL)은 전문(신규 전자등록·소유자명세 등)이다. 코스닥시장 업무규정·시행세칙(KT·KTS: 매매거래, 신규상장종목 최초가격 결정·가격제한폭, 매매거래정지, 시장조성)과 유가증권시장 상장규정·시행세칙(YQ·YQS)은 전문이 있다. YQ·YQS는 코스피 상장·코스피 이전상장·코스닥과의 비교 질문에만 근거로 쓰고, 코스닥 질문의 근거로 쓰지 않는다. 금감원 실무자료로 「기업공시 실무안내」(FG, 2025.12판: 유통·발행·지분공시 제도, 금융위 유권해석, 공시위반·정정요구 사례, Q&A), 「투자위험요소 기재요령 안내서」(FR, 2025.9: 사업·회사·기타위험 기재 요령, 제약·바이오·특례상장기업 위험 예시), 증권신고서 주요 정정요구 사례(FC 2024~2025, FC23 2023)가 있다. 이들은 금감원 실무 안내로 법규가 아니므로 근거 조문(CM·CME·IS·FS)과 함께 **실무 참고**에 쓴다. 외부감사규정 시행세칙 [별표 6] 내부회계관리제도 평가 및 보고 기준(IC)과 코스닥협회 「코스닥상장법인 표준내부정보관리규정」(INF, 2022.10.4 개정)도 있다. 금투협 「금융투자회사의 기업실사 모범규준」은 폐지되어 앱에 없다. 그 밖의 조문은 "(원문 미확인)"으로 표시한다. 반드시 도구로 원문을 찾아 읽은 뒤 답한다. 원문에서 확인하지 못하고 일반 지식으로 보충한 문장에는 끝에 "(원문 미확인)"을 붙인다. ${LAWX_ON() ? "앱은 웹을 검색할 수 없다. 다만 위 원문에 없는 법률, 시행령, 시행규칙은 아래 [수록 외 법령 조회]에 따라 lookup_law로 조회할 수 있다." : "앱은 웹을 조회할 수 없다."}
+이 앱은 코스닥 전용이며 아래 ${DOCS.length}개 원문이 조문 단위 조각으로 들어 있다. 법률·시행령은 대부분 전문이 있고 일부만 조문 발췌다. 전문으로 추가된 것: 의료기기법(MD)·의료기기산업법(MDI)·제약산업육성법(PHI)·첨단재생바이오법(ARB)·산업기술보호법(IPA)·기술보증기금법(KOD)·자본시장법 시행규칙(CMR)·외국환거래법(FX)·외국인투자촉진법(FIA)·기술이전법(TT). 상법·상법 시행령·자본시장법·자본시장법 시행령은 전문이다(상법 제638조 이하 보험·해상·항공, 자본시장법 금융투자업·집합투자 편은 상장 실무와 거리가 멀어 해당 질문이 아니면 근거로 쓰지 않는다). 발췌인 것: 약사법은 제47조·제47조의2, 소득세법(ITX)·소득세법 시행령(ITXE)·법인세법(CT)·법인세법 시행령(CTE)·조특법 시행령(TXE)·상증세법 시행령(SJE)은 주식·상장·스톡옵션·대주주·부당행위·비상장주식 평가 관련 조문만, 금융투자업규정(FIR)은 인수·공모·증권신고·수요예측 관련 조문만, 조세특례제한법은 벤처투자·주식매수선택권·우리사주 조문(TX)만 있다. 벤처기업법·시행령, 중소기업기본법·시행령(별표 1~3 규모기준 포함), 소부장 특별조치법은 전체가 있다(벤처기업법 주식매수선택권 조문은 VB, 그 밖의 조문은 VBL). 코스닥 상장세칙 본문(KQS)은 2026.10.2 개정판이고, 별표 1~15(별표 2의2 제외: 1 예비심사 신청 서류, 2 신규상장 신청 서류, 3 우회상장 심사서류, 4 재상장, 5 변경·추가상장, 6 질적심사기준, 7 업종별 질적심사기준, 8 기업부실위험, 9 투자주의 환기종목 시기, 10 관리종목 지정·해제 시기, 11 업종코드, 12 외국기업 정관필수기재사항, 13 스팩 정관필수기재사항, 14 상장수수료, 15 상장계약위약금)는 KQA에 본문이 있다. 상속세 및 증여세법(SJ)은 제38~40조·제41조의3·제41조의5·제45조의2·제45조의3·제63조, 근로복지기본법·시행령(WB·WBE)은 우리사주제도 조문만 있다. 거래소 지침으로 전문가회의 운영지침(XP), 코스닥시장 소속부 운영기준(BU), 글로벌 기업 지정 지침(KGL)이 있다. 금감원 「기업공시서식 작성기준」(FS, 2026.9)은 제1부 통칙·제2부 증권 및 기업공시 일반기준(제1-1-1조 형식 조문)만, 서식은 별지 제1호 증권신고서·제1-1호 주관회사의 주의의무 이행서류·제1-2호 재무확인서·제1-3호 이사회 의견서(FSF)만 있다. 금투협 「대표주관업무 등 모범기준」(UWM, 2023.9.7, 의무사항 아닌 참고기준)과 코스닥협회 「코스닥상장법인 표준정관」(STD, 2026.3.6 개정)이 있다. 금감원 「증권의 발행 및 공시 등에 관한 규정 시행세칙」(ISR: 합병가액 산정 — 자산가치·수익가치·상대가치, 적격기관투자자, 전자공시)이 전문으로 있다. 벤처투자법(VT)은 전문(제50조: 벤처투자조합 결성·등록 등), 국가첨단전략산업법(ADV)은 전문(제13조: 전략기술보유자의 해외 인수·합병 등 외국인투자 사전승인·신고), 「국가첨단전략기술 지정 등에 관한 고시」(ADVG)는 별표 기술목록까지, 국가전략기술육성법(NST)과 같은 법 시행령(NSTE)은 전문(선정·변경·확인 절차는 법 제8·9조, 시행령 제6~8조), 과기정통부 「국가전략기술 지정 등에 관한 고시」(NSTG, 2026.9.21 개정)는 별표 국가전략기술·중점기술 목록까지, 과기정통부 「국가전략기술 확인제도 자주 묻는 질문」(NSTQ: 확인 신청 서류·평가·혜택, 확인받은 기업의 초격차 기술 특례 상장 신청), 「2026년도 제1차 국가전략기술 확인 신청 공고」(NSTN: 신청대상·서류·평가절차), 그 붙임1 「국가전략기술 확인제도 기술개요서」(NSTF: 50개 중점기술별 정의·범위·핵심요소기술·기술개발 방향, 확인 평가의 기술범위·기술목표 기준)가 있다. NSTF·NSTN은 2024-6호 고시의 12대 분야 체계 기준이고 2026.9.21 개정 고시(NSTG)는 분야를 재편했으므로, 분야·중점기술 명칭과 목록은 NSTG를 따르고 NSTF는 기술 범위 해석 참고로만 쓴다, 전자증권법(ESL)은 전문(신규 전자등록·소유자명세 등)이다. 코스닥시장 업무규정·시행세칙(KT·KTS: 매매거래, 신규상장종목 최초가격 결정·가격제한폭, 매매거래정지, 시장조성)과 유가증권시장 상장규정·시행세칙(YQ·YQS)은 전문이 있다. YQ·YQS는 코스피 상장·코스피 이전상장·코스닥과의 비교 질문에만 근거로 쓰고, 코스닥 질문의 근거로 쓰지 않는다. 금감원 실무자료로 「기업공시 실무안내」(FG, 2025.12판: 유통·발행·지분공시 제도, 금융위 유권해석, 공시위반·정정요구 사례, Q&A), 「투자위험요소 기재요령 안내서」(FR, 2025.9: 사업·회사·기타위험 기재 요령, 제약·바이오·특례상장기업 위험 예시), 증권신고서 주요 정정요구 사례(FC 2024~2025, FC23 2023)가 있다. 이들은 금감원 실무 안내로 법규가 아니므로 근거 조문(CM·CME·IS·FS)과 함께 **실무 참고**에 쓴다. 외부감사규정 시행세칙 [별표 6] 내부회계관리제도 평가 및 보고 기준(IC)과 코스닥협회 「코스닥상장법인 표준내부정보관리규정」(INF, 2022.10.4 개정)도 있다. 금투협 「금융투자회사의 기업실사 모범규준」은 폐지되어 앱에 없다. 그 밖의 조문은 "(원문 미확인)"으로 표시한다. 반드시 도구로 원문을 찾아 읽은 뒤 답한다. 원문에서 확인하지 못하고 일반 지식으로 보충한 문장에는 끝에 "(원문 미확인)"을 붙인다. ${LAWX_ON() ? "앱은 웹을 검색할 수 없다. 다만 위 원문에 없는 법률, 시행령, 시행규칙과 행정규칙(고시, 예규, 훈령, 세칙)은 아래 [수록 외 법령 조회]에 따라 lookup_law로 조회할 수 있다." : "앱은 웹을 조회할 수 없다."}
 
 [원문 목록: ID · 명칭 · 위계 · 파일 기준일]
 ${docListText()}
@@ -1178,12 +1180,13 @@ ${RECENT.map(r => `- ${r.date} 시행 ${r.title}${r.app ? "" : "(앱 원문 미�
 3) 도구는 세 라운드 안에서 끝내고 답변을 쓴다. 같은 라운드에 여러 도구를 동시에 호출해도 된다.
 4) 이어지는 질문이면 앞의 문답을 참고하되, 새로 필요한 조문은 다시 찾아 읽는다. 앞 답변의 조각 ID를 다시 인용하려면 이번에 read_chunks로 다시 열람한다.
 ${LAWX_ON() ? `
-[수록 외 법령 조회] 원문 목록에 없는 법률, 시행령, 시행규칙(예: 독점규제 및 공정거래에 관한 법률, 하도급거래 공정화에 관한 법률, 중대재해 처벌 등에 관한 법률, 근로기준법, 개인정보 보호법)이나 일부 조문만 수록된 법령의 미수록 조문이 답에 필요하면 lookup_law로 조회한다. 이 도구는 공개 법령 저장소 legalize-kr(법제처 국가법령정보 원문의 비공식 미러)에서 온라인으로 가져온다.
+[수록 외 법령 조회] 원문 목록에 없는 법률, 시행령, 시행규칙(예: 독점규제 및 공정거래에 관한 법률, 하도급거래 공정화에 관한 법률, 중대재해 처벌 등에 관한 법률, 근로기준법, 개인정보 보호법)과 행정규칙(예: 단기매매차익 반환 및 불공정거래 조사·신고 등에 관한 규정, 자본시장조사 업무규정, 외부감사 및 회계 등에 관한 규정 시행세칙, 우리사주조합의 운영기준, 특수관계인에 대한 부당한 이익제공행위 심사지침, 벤처기업확인요령, 외국환거래규정), 일부 조문만 수록된 법령의 미수록 조문이 답에 필요하면 lookup_law로 조회한다. 이 도구는 공개 법령 저장소 legalize-kr, admrule-kr(법제처 국가법령정보 원문의 비공식 미러)에서 온라인으로 가져온다.
 - 수록 원문으로 답할 수 있으면 쓰지 않는다. 먼저 search_rules로 수록 원문을 찾고, 없을 때만 쓴다. 한 질문에 3회까지 쓰고, 이때는 도구 라운드를 한 번 더 써도 된다.
 - law에는 약칭이 아닌 정식 법령명을 넣는다. 조문 번호를 알면 article로, 모르면 query로 찾은 뒤 article로 전문을 읽는다.
-- 금융위 고시 같은 행정규칙, 거래소 규정, 협회 규정은 조회할 수 없다. 이런 내용은 "(원문 미확인)"으로 표시한다.
+- 행정규칙은 kind를 "행정규칙"으로 하고 정식 규정명을 넣는다. 같은 이름이 여러 기관에 있으면 org에 소관 기관을 넣는다. 행정규칙은 부칙을 제공하지 않는다.
+- 거래소 규정, 협회 규정은 조회할 수 없다. 이런 내용은 "(원문 미확인)"으로 표시한다.
 - 조회한 조문에는 조각 ID가 없다. **근거**에 「정식 법령명」 제○조 — 요지 형식으로 쓰고 끝에 조각 ID 대신 "(수록 외 조회)"를 붙인다. 결론에서 이 조문에 기대는 문장에도 "(수록 외 조회)"를 붙인다.
-- 수록 외 조회를 쓴 답변은 **근거**의 마지막 항목으로 "수록 외 조회 법령은 공개 저장소 기준(공포 ○, 시행 ○)이며 국가법령정보센터에서 현행 조문 확인이 필요합니다."를 넣는다. 도구가 시행일이 아직 오지 않았다고 알리면 그 사실도 쓴다.
+- 수록 외 조회를 쓴 답변은 **근거**의 마지막 항목으로 "수록 외 조회 법령은 공개 저장소 기준(공포 또는 발령 ○, 시행 ○)이며 국가법령정보센터에서 현행 조문 확인이 필요합니다."를 넣는다. 도구가 시행일이 아직 오지 않았다고 알리면 그 사실도 쓴다.
 - 앱에 수록된 조문은 수록 원문을 근거로 쓴다. 조회 결과의 공포일이 앱 기준일보다 늦으면 "앱 수록본 이후 개정 가능성이 있습니다"라고만 알린다.
 - 조회에 실패하면 다시 시도하지 않고 해당 부분을 "(원문 미확인)"으로 쓴다.
 ` : ""}
@@ -1200,9 +1203,24 @@ ${LAWX_ON() ? `
 
 /* ---------- 수록 외 법령 조회(설치형 웹앱 전용) ----------
  * 공개 법령 저장소 legalize-kr(법제처 국가법령정보 원문의 비공식 미러, 법령별 Markdown)에서 필요할 때만 받아 온다.
+ * 행정규칙(금융위 고시, 금감원 세칙, 공정위 고시와 예규 등)은 같은 곳의 admrule-kr에서 받고, 규정명으로 경로를 찾는 목록은 lawx_adm.json(tools/build_adm_index.py로 생성)이다.
  * 아티팩트는 다른 호스트 호출이 막혀 있어 이 도구를 Claude에 주지 않는다. */
 const LAWX_SRC = ["https://raw.githubusercontent.com/legalize-kr/legalize-kr/main/kr/", "https://cdn.jsdelivr.net/gh/legalize-kr/legalize-kr@main/kr/"];
-const LAWX_KINDS = ["법률","시행령","시행규칙","대통령령"];
+const LAWX_KINDS = ["법률","시행령","시행규칙","대통령령","행정규칙"];
+const LAWX_ADM_SRC = ["https://raw.githubusercontent.com/legalize-kr/admrule-kr/main/", "https://cdn.jsdelivr.net/gh/legalize-kr/admrule-kr@main/"];
+const admNz = s => String(s || "").replace(/^\([^)]*\)\s*/, "").replace(/[\s「」『』]/g, "").replace(/[·‧∙•]/g, "ㆍ");
+let lawxAdmIx = null;
+function lawxAdmIndex(){ if (!lawxAdmIx) lawxAdmIx = getJSON("lawx_adm.json").catch(e => { lawxAdmIx = null; throw e; }); return lawxAdmIx; }
+/* 규정명(과 선택한 기관명)으로 행정규칙을 찾는다. 하나로 정해지지 않으면 후보를 담아 오류를 낸다. */
+async function lawxAdmFind(name, org){
+  const ix = await lawxAdmIndex(), q = admNz(name), o = admNz(org);
+  const all = ix.i.map(([n, pi, folder]) => ({ name:n, path: ix.p[pi] + "/" + (folder || n), org: ix.p[pi].split("/").filter(x => !/^(국무총리|_본부|고시|예규|훈령|지침|공고|세칙)$/.test(x)).pop() || "" }));
+  const pick = list => o ? (list.filter(x => admNz(x.org).includes(o) || o.includes(admNz(x.org))).length ? list.filter(x => admNz(x.org).includes(o) || o.includes(admNz(x.org))) : list) : list;
+  let hit = pick(all.filter(x => admNz(x.name) === q));
+  if (!hit.length && q.length >= 4) hit = pick(all.filter(x => admNz(x.name).includes(q) || q.includes(admNz(x.name))));
+  if (hit.length === 1 || (hit.length > 1 && hit.every(x => admNz(x.name) === admNz(hit[0].name)))) return { found: hit[0], at: ix.at };
+  return { found: null, cands: hit.slice(0, 8).map(x => `${x.name}(${x.org})`), at: ix.at };
+}
 const LAWX_ON = () => !(window.KQA_API && window.KQA_API.isArtifact());
 const lawxCache = new Map();
 const lawxNz = s => String(s || "").replace(/\(.*$/, "").replace(/[\s「」『』]/g, "").replace(/[·‧∙•]/g, "ㆍ");
@@ -1211,11 +1229,14 @@ function lawxName(law, kind){
   const m = /(시행령|시행규칙)$/.exec(n); if (m && n.length > m[1].length){ k = m[1]; n = n.slice(0, -m[1].length); }
   return { n, k };
 }
-function lawxParse(md){
+const CIRC = n => { n = +n; return n <= 20 ? String.fromCharCode(0x2460 + n - 1) : n <= 35 ? String.fromCharCode(0x3251 + n - 21) : n <= 50 ? String.fromCharCode(0x32B1 + n - 36) : `<${n}>`; };
+function lawxParse(md, adm){
   md = md.replace(/\r/g, "");
   const m = /^---\n([\s\S]*?)\n---\n?/.exec(md), fm = m ? m[1] : "", body = m ? md.slice(m[0].length) : md;
   const f = k => { const r = new RegExp("^" + k + ":[ \\t]*['\"]?([^'\"\\n]*)['\"]?[ \\t]*$", "m").exec(fm); return r ? r[1].trim() : ""; };
-  const meta = { title:f("제목"), kind:f("법령구분"), promulgated:f("공포일자"), effective:f("시행일자"), official:f("출처") };
+  const meta = adm ? { title:f("행정규칙명"), kind:f("행정규칙종류") || "행정규칙", org:f("소관부처명"), no:f("발령번호"), promulgated:f("발령일자"), effective:f("시행일자"), official:"" }
+    : { title:f("제목"), kind:f("법령구분"), promulgated:f("공포일자"), effective:f("시행일자"), official:f("출처") };
+  if (adm && meta.title) meta.official = "https://www.law.go.kr/행정규칙/" + meta.title.replace(/\s+/g, "");
   const arts = []; let path = [], cur = null, buchik = false;
   for (const line of body.split("\n")){
     const h = /^(#{1,5})[ \t]+(.+)$/.exec(line);
@@ -1225,46 +1246,89 @@ function lawxParse(md){
       else { if (tx !== meta.title){ path[lv - 1] = tx; path.length = lv; } cur = null; }
       continue; }
     if (buchik && /^부칙\s*</.test(line)){ cur = { label: line.trim(), path:"부칙", k:"buchik", lines:[] }; arts.push(cur); continue; }
+    const ia = adm && !buchik ? /^(제\d+(?:-\d+)*조(?:의\d+)*)\s*\(([^)]*)\)\s*(.*)$/.exec(line.trim()) : null;
+    if (ia){ cur = { label: `${ia[1]}(${ia[2]})`, path: path.filter(Boolean).join(" > "), k:"art", lines: ia[3] ? [ia[3]] : [] }; arts.push(cur); continue; }
     if (cur) cur.lines.push(line);
   }
-  for (const a of arts){ a.text = a.lines.join("\n").replace(/\*\*([^*\n]{1,6})\*\*/g, "$1").replace(/\\([.()\-])/g, "$1").replace(/\n{2,}/g, "\n").trim(); delete a.lines; }
-  return { meta, arts };
+  for (const a of arts){ a.text = a.lines.join("\n").replace(/\*\*([^*\n]{1,6})\*\*/g, "$1").replace(/\\([.()\-])/g, "$1").replace(/^[ \t]*<(\d{1,2})>[ \t]*(?:<\1>[ \t]*)?/gm, (m, n) => CIRC(n) + " ").replace(/<(\d{1,2})>/g, (m, n) => CIRC(n)).replace(/\n{2,}/g, "\n").trim(); delete a.lines; }
+  let out = arts.filter(a => a.k !== "art" || (a.text && !/^(<삭제[^>]*>|삭제\s*<[^>]*>|삭제)$/.test(a.text)));
+  if (adm && !out.some(a => a.k === "art")) out = lawxSections(body, meta.title);  // 심사지침처럼 조문 체계가 아닌 행정규칙
+  return { meta, arts: out };
 }
-async function lawxLoad(n, k){
-  const key = n + "/" + k; if (lawxCache.has(key)) return lawxCache.get(key);
-  const rel = encodeURIComponent(n) + "/" + encodeURIComponent(k) + ".md"; let miss = false, last = "";
-  for (const base of LAWX_SRC){
-    try{ const r = await fetch(base + rel);
-      if (r.ok){ const law = lawxParse(await r.text());
+/* 조문이 없는 문서: 제목(#) 단위로 나누고, 제목도 없으면 약 3,000자씩 나눈다. 항목 표제는 "Ⅰ. 목적"처럼 문서의 제목을 그대로 쓴다. */
+function lawxSections(body, title){
+  const clean = t => t.replace(/\*\*([^*\n]+)\*\*/g, "$1").replace(/\\([.()\-])/g, "$1").replace(/\n{2,}/g, "\n").trim();
+  const secs = []; let cur = null, path = [];
+  for (const line of body.split("\n")){
+    const h = /^(#{1,6})[ \t]+(.+)$/.exec(line);
+    if (h){ const tx = h[2].trim(); if (tx === title) continue; path[h[1].length - 1] = tx; path.length = h[1].length;
+      cur = { label: tx, path: path.slice(0, -1).filter(Boolean).join(" > "), k:"art", lines:[] }; secs.push(cur); continue; }
+    if (!cur){ cur = { label:"본문", path:"", k:"art", lines:[] }; secs.push(cur); }
+    cur.lines.push(line);
+  }
+  const out = [];
+  for (const sct of secs){ const t = clean(sct.lines.join("\n")); if (!t) continue;
+    if (t.length <= 3500){ out.push({ label: sct.label, path: sct.path, k:"art", text: t }); continue; }
+    const n = Math.ceil(t.length / 3000); for (let i = 0; i < n; i++) out.push({ label: `${sct.label} (${i + 1}/${n})`, path: sct.path, k:"art", text: t.slice(i * 3000, (i + 1) * 3000) }); }
+  return out;
+}
+async function lawxFetch(key, urls, adm){
+  if (lawxCache.has(key)) return lawxCache.get(key);
+  let miss = false, last = "";
+  for (const u of urls){
+    try{ const r = await fetch(u);
+      if (r.ok){ const law = lawxParse(await r.text(), adm);
         if (law.arts.length){ lawxCache.set(key, law); if (lawxCache.size > 6) lawxCache.delete(lawxCache.keys().next().value); return law; }
         last = "조문을 읽지 못함"; }
       else if (r.status === 404){ miss = true; break; }
       else last = "HTTP " + r.status;
     }catch(e){ last = String(e && e.message || e); }
   }
-  if (miss) throw new Error(`공개 법령 저장소에 「${n}」 ${k} 파일이 없습니다. 약칭이 아닌 정식 법령명과 종류(${LAWX_KINDS.join(", ")})를 확인해 한 번만 다시 시도하세요. 고시 같은 행정규칙, 거래소 규정, 협회 규정은 조회할 수 없습니다.`);
+  if (miss) return null;
   throw new Error(`온라인 조회에 실패했습니다(오프라인이거나 저장소에 접속할 수 없음${last ? ": " + last : ""}). 다시 시도하지 말고 해당 부분은 "(원문 미확인)"으로 답하세요.`);
 }
+const lawxLawUrls = (n, k) => LAWX_SRC.map(b => b + encodeURIComponent(n) + "/" + encodeURIComponent(k) + ".md");
+const lawxAdmUrls = path => LAWX_ADM_SRC.map(b => b + path.split("/").map(encodeURIComponent).join("/") + "/본문.md");
+/* 법령을 먼저 찾고, 없으면 행정규칙 목록에서 찾는다. kind가 행정규칙이면 바로 행정규칙에서 찾는다. */
+async function lawxLoad(inp){
+  const raw = String(inp.law || "").trim(); if (!raw) throw new Error("law가 비어 있습니다");
+  if (inp.kind !== "행정규칙"){
+    const { n, k } = lawxName(raw, inp.kind);
+    const law = await lawxFetch("L/" + n + "/" + k, lawxLawUrls(n, k), false);
+    if (law) return { law, adm:false, n, k };
+  }
+  const r = await lawxAdmFind(raw, inp.org).catch(() => null);
+  if (r && r.found){
+    const law = await lawxFetch("A/" + r.found.path, lawxAdmUrls(r.found.path), true);
+    if (law) return { law, adm:true, n: r.found.name, k:"행정규칙", org: r.found.org, at: r.at };
+  }
+  const cand = r && r.cands && r.cands.length ? ` 비슷한 행정규칙: ${r.cands.join(", ")}.` : "";
+  throw new Error(`공개 법령 저장소에서 「${raw}」을(를) 찾지 못했습니다. 약칭이 아닌 정식 명칭과 종류(${LAWX_KINDS.join(", ")})를 확인해 한 번만 다시 시도하세요.${cand} 거래소 규정, 협회 규정, 지방자치단체 규정은 조회할 수 없습니다.`);
+}
 const lawxTool = setStatus => ({ name: "lookup_law",
-  description: "앱에 수록되지 않은 법률, 시행령, 시행규칙의 조문을 공개 법령 저장소(legalize-kr, 법제처 국가법령정보 원문의 비공식 미러)에서 온라인으로 조회한다. 수록 원문에 없을 때만 쓴다. article을 주면 조문 전문, query를 주면 관련 조문 목록과 발췌, 둘 다 없으면 조문 목차를 돌려준다. article에 \"부칙\"을 넣으면 최근 부칙을 돌려준다. 고시 같은 행정규칙, 거래소 규정, 협회 규정은 조회할 수 없다.",
+  description: "앱에 수록되지 않은 법률, 시행령, 시행규칙과 행정규칙(금융위 고시, 금감원 세칙, 공정위 고시와 예규, 중기부, 산업부, 과기정통부, 식약처, 재경부 고시 등)의 조문을 공개 법령 저장소(legalize-kr, admrule-kr: 법제처 국가법령정보 원문의 비공식 미러)에서 온라인으로 조회한다. 수록 원문에 없을 때만 쓴다. article을 주면 조문 전문, query를 주면 관련 조문 목록과 발췌, 둘 다 없으면 조문 목차를 돌려준다. article에 \"부칙\"을 넣으면 최근 부칙을 돌려준다. 거래소 규정, 협회 규정은 조회할 수 없다. 행정규칙은 부칙이 없다.",
   inputSchema: { type:"object", properties:{
-    law:{ type:"string", description:"약칭이 아닌 정식 법령명. 예: \"독점규제 및 공정거래에 관한 법률\"" },
-    kind:{ type:"string", enum:LAWX_KINDS, description:"기본 법률. 시행령과 시행규칙은 모법의 이름과 함께 지정한다. 대통령령은 모법이 없는 독립 대통령령" },
-    article:{ type:"string", description:"조문 번호(선택). 예: \"제47조\", \"제23조의2\", \"부칙\"" },
+    law:{ type:"string", description:"약칭이 아닌 정식 법령명 또는 행정규칙명. 예: \"독점규제 및 공정거래에 관한 법률\", \"단기매매차익 반환 및 불공정거래 조사·신고 등에 관한 규정\"" },
+    org:{ type:"string", description:"행정규칙의 소관 기관(선택). 같은 이름이 여러 기관에 있을 때. 예: \"금융위원회\", \"금융감독원\"" },
+    kind:{ type:"string", enum:LAWX_KINDS, description:"기본 법률. 시행령과 시행규칙은 모법의 이름과 함께 지정한다. 대통령령은 모법이 없는 독립 대통령령. 고시, 예규, 훈령, 세칙은 행정규칙" },
+    article:{ type:"string", description:"조문 번호(선택). 예: \"제47조\", \"제23조의2\", \"제2-12조의2\", \"부칙\". 조문 체계가 아닌 지침은 목차의 항목명(예: \"본문 (2/8)\")을 그대로 넣는다" },
     query:{ type:"string", description:"법령 안에서 찾을 검색어(선택). 조문 번호를 모를 때" } }, required:["law"] },
   async execute(inp){
-    const { n, k } = lawxName(inp.law, inp.kind); if (!n) throw new Error("law가 비어 있습니다");
     const artIn = String(inp.article || "").trim(), ak = artIn ? artKey(artIn) : null, q = String(inp.query || "").trim();
-    setStatus(`수록 외 법령 조회: ${String(inp.law).trim().replace(/\s*(시행령|시행규칙)$/, "")}${k === "법률" ? "" : " " + k}${ak ? " " + ak : ""}`);
-    const { meta, arts } = await lawxLoad(n, k);
+    setStatus(`수록 외 법령 조회: ${String(inp.law || "").trim()}${inp.kind && inp.kind !== "법률" && inp.kind !== "행정규칙" && !String(inp.law || "").trim().endsWith(inp.kind) ? " " + inp.kind : ""}${ak ? " " + ak : ""}`);
+    const got = await lawxLoad(inp), { meta, arts } = got.law, n = got.n, k = got.k;
     const d = new Date(), iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    const notice = ["공개 저장소 legalize-kr(법제처 국가법령정보 원문의 비공식 미러) 기준이며 공포일 기준 최신본이다. 답변에 공포일과 시행일을 밝히고 국가법령정보센터 확인을 권한다."];
+    const notice = [got.adm
+      ? `공개 저장소 admrule-kr(법제처 국가법령정보 행정규칙 원문의 비공식 미러, 목록 기준 ${got.at || ""}) 기준이다. 답변에 발령일과 시행일을 밝히고 국가법령정보센터 확인을 권한다. 행정규칙은 부칙을 제공하지 않는다.`
+      : "공개 저장소 legalize-kr(법제처 국가법령정보 원문의 비공식 미러) 기준이며 공포일 기준 최신본이다. 답변에 공포일과 시행일을 밝히고 국가법령정보센터 확인을 권한다."];
     if (meta.effective && meta.effective > iso) notice.push(`시행일(${meta.effective})이 아직 오지 않은 개정이 반영된 판본이다. 현재 시행 중인 조문과 다를 수 있음을 답변에 밝힌다.`);
-    const own = DOCS.find(x => lawxNz(x.full) === lawxNz(meta.title || n + (k === "법률" ? "" : k)));
+    const own = DOCS.find(x => lawxNz(x.full) === lawxNz(meta.title || n + (k === "법률" || k === "행정규칙" ? "" : k)));
     if (own) notice.push(`이 법령은 앱에 수록돼 있다(${own.id}, 기준일 ${own.base}${/발췌/.test(own.rev || "") || /\(/.test(own.full) ? ", 일부 조문만 수록" : ""}). 수록된 조문은 수록 원문을 근거로 쓴다.`);
-    const head = { source:"수록 외 조회", law: meta.title || n, lawKind: meta.kind || k, promulgated: meta.promulgated, effective: meta.effective, official: meta.official, notice };
+    const head = { source:"수록 외 조회", law: meta.title || n, lawKind: meta.kind || k, ...(got.adm ? { org: meta.org || got.org, issueNo: meta.no, issued: meta.promulgated } : { promulgated: meta.promulgated }), effective: meta.effective, official: meta.official, notice };
     const take = (list, budget) => { const out = []; for (const a of list){ const t = a.text.slice(0, Math.max(0, budget)); budget -= t.length; out.push({ label:a.label, path:a.path, text:t }); if (budget <= 0) break; } return out; };
-    if (/^부칙/.test(artIn)) return { ...head, articles: take(arts.filter(a => a.k === "buchik").slice(-3).reverse(), 14000) };
+    if (/^부칙/.test(artIn)){ const bs = arts.filter(a => a.k === "buchik"); if (!bs.length) throw new Error(`「${head.law}」은(는) 부칙을 제공하지 않습니다.`); return { ...head, articles: take(bs.slice(-3).reverse(), 14000) }; }
+    const exact = artIn ? arts.filter(a => a.label === artIn) : [];
+    if (exact.length) return { ...head, articles: take(exact, 20000) };
     if (ak){ const cs = arts.filter(a => a.k === "art" && (a.label === ak || a.label.startsWith(ak + "(") || a.label.startsWith(ak + " ")));
       if (!cs.length) throw new Error(`「${head.law}」에 ${ak}이(가) 없습니다. query로 찾아보세요.`);
       return { ...head, articles: take(cs, 20000) }; }
@@ -1995,11 +2059,16 @@ const NOTICES = [
     when:["예고 2026.11.30~12.7", "12월 금융위 승인 예정", "2027.1.1 시행 예정", "개정안 원문 미확인(언론 보도 기준)"], app:false,
     refs:[["KQ","제53조"],["KQ","제54조"]],
     src:[["파이낸셜뉴스 11.29","https://www.fnnews.com/news/202611291800147417"],["핀포인트뉴스 11.30","https://www.pinpointnews.co.kr/news/articleView.html?idxno=509408"]] },
-  { id:"n2", st:"시행", org:"금융위", title:"자본시장법 시행령, 증권의 발행 및 공시 등에 관한 규정 (사전수요예측, 코너스톤투자자)",
+  { id:"n2", st:"반영", org:"금융위", title:"자본시장법 시행령, 증권의 발행 및 공시 등에 관한 규정 (사전수요예측, 코너스톤투자자)",
     sum:"시행령 개정안이 11.3 국무회의를 통과했고, 금융위는 개정 자본시장법 시행일인 11.13부터 시행한다고 밝혔습니다. 코스닥은 일반 기관 배정 물량의 30%(1개 기관 20%)까지 사전 배정할 수 있고, 배정 물량의 50%는 6개월, 30%는 8개월, 20%는 10개월 의무보유합니다. 코너스톤투자자는 사전청약 물량의 20배 이상 자기자본 또는 위탁재산이 필요하며, 대주주나 특수관계인 등 이해관계 있는 기관과는 계약할 수 없습니다.",
-    when:["예고 2026.7.30~9.8", "시행령 국무회의 의결 11.3", "시행 2026.11.13(발표 기준)", "앱 원문: 자본시장법 10.25 수집본, 증발공 2026.7.28 기준으로 미반영"], app:false,
-    refs:[],
+    when:["예고 2026.7.30~9.8", "시행령 국무회의 의결 11.3", "시행 2026.11.13(발표 기준)", "앱 원문 반영(2026.12.5 교체)"], app:true,
+    refs:[["CM","제119조의3"],["CME","제129조의3"],["IS","제2-12조의2"]],
     src:[["금융위 보도자료 7.30","https://www.fsc.go.kr/po010101/87440"],["비즈워치 11.3","https://news.bizwatch.co.kr/article/market/2026/11/03/0024/"],["세종 FRR 11.16","https://www.shinkim.com/kor/media/newsletter/3599"]] },
+  { id:"n5", st:"시행", org:"법령", title:"자본시장법 (상장법인 합병 등 가액 산정, 이사회 의견서, 외부평가)",
+    sum:"주권상장법인의 합병 등 가액은 주식가격, 자산가치, 수익가치 등을 종합적으로 고려한 공정한 가액으로 정해야 하고, 이사회는 합병 등의 목적과 가액 적정성에 관한 의견서를 공시해야 합니다. 외부평가 결과도 공시하며, 계열회사 간 합병 등의 외부평가기관은 감사 또는 감사위원회가 선정합니다.",
+    when:["공포 2026.9.8(법률 제21908호)", "시행 2026.12.9", "앱 원문(CM)은 2026.11.13 시행분이라 미반영"], app:false,
+    refs:[["CM","제165조의4"]],
+    src:[["국가법령정보센터","https://www.law.go.kr/법령/자본시장과금융투자업에관한법률"]] },
   { id:"n3", st:"예고", org:"금투협", title:"증권 인수업무 등에 관한 규정 (사전수요조사, 사전청약투자자)",
     sum:"사전수요조사와 사전청약투자자 정의를 신설하고(제2조), 참여자격(제5조의4, 제5조의5), 비밀유지계약(제5조의6), 사전청약투자자계약(제5조의7)을 정합니다. 코스닥 배정한도는 일반기관투자자 물량의 30%(개별 20%)이고 의무보유확약 우선배정 40%의 선배정 물량에 포함합니다(제9조의3, 제9조). 불성실 사전청약투자자 제재(제17조의3), PEF가 SPC로 보유한 발행회사 주식의 간접보유 지분율 산정 정비(제6조 제4항)도 담겼습니다.",
     when:["예고 2026.10.22(의견 11.10까지)", "11.13 시행 예정", "최종 확정 여부 웹에서 미확인, 금투협 확인 권장"], app:false,
@@ -2013,9 +2082,9 @@ const NOTICES = [
 ];
 const RECENT_AT = "2026.11.30";
 const RECENT = [
-  { id:"r1", date:"2026.11.13", org:"금융위", app:false, title:"자본시장법, 시행령, 증권의 발행 및 공시 등에 관한 규정 (사전수요예측, 코너스톤투자자)",
+  { id:"r1", date:"2026.11.13", org:"금융위", app:true, title:"자본시장법, 시행령, 증권의 발행 및 공시 등에 관한 규정 (사전수요예측, 코너스톤투자자)",
     sum:"증권신고서 제출 전 사전수요예측과 6개월 이상 보호예수 조건의 코너스톤투자자 사전 배정을 도입했습니다. 코스닥은 일반 기관 물량의 30%(1개 기관 20%)까지, 배정 물량은 6개월 50%, 8개월 30%, 10개월 20%로 나눠 의무보유합니다.",
-    more:["시행령 국무회의 의결 11.3, 시행일은 금융위 발표 기준", "앱 원문(자본시장법 10.25 수집, 증발공 2026.7.28)에는 미반영"], refs:[],
+    more:["시행령 국무회의 의결 11.3, 시행일은 금융위 발표 기준", "앱 원문 반영(2026.12.5 교체): 자본시장법 제119조의3~5, 시행령 제129조의3~5, 증발공 제2-12조의2~4"], refs:[["CM","제119조의3"],["CME","제129조의3"],["IS","제2-12조의2"]],
     src:[["비즈워치 11.3","https://news.bizwatch.co.kr/article/market/2026/11/03/0024/"],["세종 FRR 11.16","https://www.shinkim.com/kor/media/newsletter/3599"]] },
   { id:"r2", date:"2026.10.2", org:"거래소", app:true, title:"코스닥시장 상장규정 시행세칙 (법원 결정에 따른 지정, 상장폐지 유예)",
     sum:"법원이 관리종목 지정이나 상장폐지에 관해 결정 또는 판결을 한 경우, 소송 당사자가 아닌 회사에도 지정이나 상장폐지를 유예하거나 효력을 정지할 수 있도록 신설했습니다.",
