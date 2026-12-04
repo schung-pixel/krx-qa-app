@@ -1,6 +1,13 @@
 # 상장규정 Q&A (설치형 웹앱)
 
-Claude 아티팩트 "상장규정 Q&A"를 서버 없는 PWA로 옮긴 것입니다. 화면·원문(corpus.json)·검색·답변 형식은 아티팩트와 같습니다.
+Claude 아티팩트 "상장규정 Q&A"를 서버 없는 PWA로 옮긴 것입니다. 화면·원문(corpus 폴더)·검색·답변 형식은 아티팩트와 같습니다.
+
+## 원문 파일 구성
+
+- `corpus/index.json`: 수록 원문 목록(docs)과 조각 파일 순서(parts), 개정 전 조각 파일(legacy)
+- `corpus/<문서ID>-<해시>.json`: 문서 하나의 조각 배열. 파일 이름에 내용 해시가 붙어, 원문을 바꾸면 그 문서 파일만 이름이 바뀌고 기기는 바뀐 파일만 새로 받습니다.
+- 고칠 때는 `tools/corpus_tool.py`의 `load()`로 읽고 `save()`로 씁니다. 쓰지 않게 된 조각 파일은 `save()`가 지웁니다.
+- 설치형 웹앱은 조각 파일을 별도 캐시(kqa-corpus)에 두므로 앱 버전(sw.js의 VER)을 올려도 원문을 다시 받지 않습니다.
 
 ## 바뀐 점
 - AI 답변: 본인 Anthropic API 키로 브라우저에서 `api.anthropic.com`을 직접 호출합니다(`api.js`). 키는 기기의 localStorage에만 저장됩니다.
