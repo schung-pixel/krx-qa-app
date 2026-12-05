@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .gbtn .live{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--out);box-shadow:0 0 0 2px var(--gbase);animation:pulse 1.1s ease-in-out infinite}
 
 /* 앱 기둥 */
-.app{position:fixed;left:0;right:0;top:var(--vvt);height:var(--vvh);background:var(--bg);overflow:hidden}
+.app{position:fixed;left:0;right:0;top:var(--vvt);height:var(--fullh,var(--vvh));background:var(--bg);overflow:hidden}
 .hdr{position:absolute;z-index:5;left:0;right:0;top:0;padding-top:env(safe-area-inset-top,0px);pointer-events:none}
 .hdr .col{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px}
 .hdr .gbtn,.hdr .who,.hdr .rgrp{pointer-events:auto}
@@ -58,7 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 /* 스크롤 가장자리 효과: 내용이 머리줄 밑으로 지나가면 위쪽을 고르게 덮는다 */
 
 .thread{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;touch-action:pan-y pinch-zoom;overscroll-behavior:none;-webkit-overflow-scrolling:touch}
-.thread .col{flex:1 0 auto;overflow-x:clip;display:flex;flex-direction:column;gap:3px;padding-top:calc(var(--hh) + env(safe-area-inset-top,0px) + 12px);padding-bottom:calc(var(--ch,72px) + var(--tb,0px) + 14px)}
+.thread .col{flex:1 0 auto;overflow-x:clip;display:flex;flex-direction:column;gap:3px;padding-top:calc(var(--hh) + env(safe-area-inset-top,0px) + 12px);padding-bottom:calc(var(--ch,72px) + var(--tb,0px) + var(--kbs,0px) + 14px)}
 .thread.empty .col>:first-child{margin-top:auto}
 
 /* 말풍선 */
@@ -177,7 +177,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .sugg:active{background:color-mix(in srgb,var(--out) 10%,transparent)}
 
 /* 입력줄 */
-.composer{position:absolute;z-index:6;left:0;right:0;bottom:var(--tb,0px);padding-bottom:20px}
+.composer{position:absolute;z-index:6;left:0;right:0;bottom:var(--tb,0px);padding-bottom:20px;transform:translateY(calc(var(--kbs,0px) * -1));transition:transform .28s cubic-bezier(.2,.8,.2,1);will-change:transform}
 html.kb .composer{padding-bottom:20px}
 .composer .col{display:flex;align-items:flex-end;gap:8px;padding-block:6px 0}
 .cfield{flex:1;min-width:0;display:flex;align-items:flex-end;gap:6px;border-radius:22px;padding:0 4px 0 16px;min-height:44px}
@@ -192,7 +192,7 @@ html.kb .composer{padding-bottom:20px}
 .cnote button{color:var(--blue);font-weight:600;font-size:12.5px}
 
 /* + 메뉴 */
-.menu{position:absolute;z-index:7;left:max(12px,calc(50% - 348px));bottom:calc(var(--ch,72px) + var(--tb,0px) + 6px);min-width:250px;border-radius:26px;padding:6px;transform-origin:left bottom;transform:scale(.6);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.3,1.3,.5,1),opacity .15s}
+.menu{position:absolute;z-index:7;left:max(12px,calc(50% - 348px));bottom:calc(var(--ch,72px) + var(--tb,0px) + var(--kbs,0px) + 6px);min-width:250px;border-radius:26px;padding:6px;transform-origin:left bottom;transform:scale(.6);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.3,1.3,.5,1),opacity .15s}
 .menu.show{transform:none;opacity:1;pointer-events:auto}
 .menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 14px;border-radius:20px;font-size:16px;text-align:left}
 .menu button:hover{background:var(--fill)}
@@ -490,7 +490,7 @@ body{letter-spacing:-.015em}
 .hicon svg{width:24px;height:24px}
 .app.scrolled .hdr{border-bottom-color:transparent}
 /* 홈: 가운데 큰 제목 */
-.thread.empty .col{justify-content:center;padding-top:calc(var(--hh) + env(safe-area-inset-top,0px));padding-bottom:calc(var(--ch,72px) + 120px)}
+.thread.empty .col{justify-content:flex-start;padding-top:calc(var(--fullh,100vh) * .22);padding-bottom:calc(var(--ch,72px) + var(--kbs,0px) + 24px)}
 .home{margin:0 4px;gap:0}
 .home h1{font-size:34px;font-weight:800;line-height:1.2;letter-spacing:-.04em}
 .home p{margin-top:14px;font-size:14px;color:var(--muted)}
@@ -732,10 +732,15 @@ const MQ = matchMedia("(max-width:820px)");
 let DOCS = [], CH = [], DOCMAP = {}, KEYMAP = new Map(), IDMAP = new Map(), IDX = null, ready = false;
 
 /* ---------- 보이는 화면(키보드 제외)에 맞추기 ---------- */
+let fullH = 0, fullW = 0;
 function fitViewport(){
   const v = window.visualViewport; const h = v ? v.height : innerHeight; const t = v ? v.offsetTop : 0;
   const r = document.documentElement; r.style.setProperty("--vvh", h + "px"); r.style.setProperty("--vvt", t + "px");
-  const kb = Math.max(0, innerHeight - h - t); r.style.setProperty("--kb", kb + "px"); r.classList.toggle("kb", kb > 80); setTB();
+  const kb = Math.max(0, innerHeight - h - t); r.style.setProperty("--kb", kb + "px"); r.classList.toggle("kb", kb > 80);
+  /* 앱 기둥은 키보드와 무관한 전체 높이로 고정하고, 입력줄만 키보드 높이만큼 부드럽게 올린다 */
+  const foc = !!document.activeElement && /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName);
+  if (innerWidth !== fullW || !fullH || !foc || innerHeight >= fullH){ fullW = innerWidth; fullH = innerHeight; }
+  r.style.setProperty("--fullh", fullH + "px"); r.style.setProperty("--kbs", Math.max(0, Math.round(fullH - h)) + "px"); setTB();
 }
 if (window.visualViewport){ visualViewport.addEventListener("resize", fitViewport); visualViewport.addEventListener("scroll", fitViewport); }
 addEventListener("resize", fitViewport); fitViewport();
