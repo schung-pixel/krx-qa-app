@@ -1,7 +1,7 @@
 /* 오프라인 캐시: 앱 파일은 캐시를 먼저 주고 뒤에서 새로 받음, 원문 목차(corpus/index.json)는 네트워크 우선(조각 파일과 짝이 어긋나지 않게),
    문서별 원문 조각(corpus/*-해시.json)은 이름이 내용마다 달라 별도 캐시(kqa-corpus)에 두고 캐시 우선,
    제개정 피드와 수록 외 법령 조회는 네트워크 우선, Claude API는 캐시하지 않음 */
-const VER = "kqa-v6";
+const VER = "kqa-v7";
 const CORPUS = "kqa-corpus"; // 앱 버전이 바뀌어도 지우지 않음. 쓰지 않는 조각은 화면 쪽에서 정리
 const CORE = ["./", "index.html", "api.js", "settings.js", "manifest.webmanifest", "corpus/index.json",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
