@@ -538,12 +538,15 @@ mark{background:var(--mark)}
 
 /* ===== 휴대폰 메뉴 원 버튼 (N1, 2026.12.7) =====
    하단 탭 바 없이, 질문 화면은 입력줄 오른쪽, 다른 화면은 오른쪽 아래의 메뉴 원 버튼(.cmenu)으로 이동한다.
+   입력줄은 한 단계 진한 면(--barfill), 원 버튼은 검정(다크는 흰색). 찾아보기의 조문 검색바도 같은 아래 줄에 둔다.
    원 버튼 위로 작은 목록(#qmenu)이 떠서 질문, 찾아보기, 제개정, 기록과 조문 검색, 원문과 설정을 고른다.
    답변 항목 탭은 입력줄 바로 위(.adock). 키보드가 올라오면 항목 탭을 숨기고 입력줄만 키보드 위에 둔다.
    PC(821px 이상)는 이전 구조(머리줄 메뉴, 답변 안 밑줄 탭) 그대로. */
 .cmenu,.adock{display:none}
 @keyframes qpop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 @media (min-width:821px){.qmenu,.qscrim{display:none!important}}
+@media (max-width:820px){:root{--barfill:#E9E9E9}:root[data-theme="dark"]{--barfill:#262626}}
+@media (max-width:820px) and (prefers-color-scheme: dark){:root:not([data-theme="light"]){--barfill:#262626}}
 @media (max-width:820px){
   /* 머리줄: 홈은 제목만, 대화는 뒤로 가기만 */
   #b-hist{display:none!important}
@@ -553,11 +556,19 @@ mark{background:var(--mark)}
   .composer{padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
   html.kb .composer,html.kbup .composer{padding-bottom:8px}
   .composer .col{gap:10px}
-  .cmenu{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:22px;background:var(--fill);color:var(--ink)}
+  /* 입력줄과 메뉴 버튼은 본문과 구분되게: 한 단계 진한 면, 검정 원(다크는 흰 원) 버튼 (시안 B) */
+  .app .composer .cfield.glass,.app .composer .cfield.glass:focus-within{background:var(--barfill)!important;border-color:var(--barfill)!important}
+  .cfield textarea::placeholder{color:var(--muted)}
+  .cmenu{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:22px;background:var(--ink);color:var(--bg)}
   .cmenu svg{width:22px;height:22px}
-  .cmenu:active{opacity:.6}
-  .cmenu[aria-expanded="true"]{background:var(--ink);color:var(--bg);opacity:1}
-  .fab{position:absolute;z-index:8;right:16px;bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 8px);box-shadow:0 4px 14px rgba(0,0,0,.16)}
+  .cmenu:active{opacity:.7}
+  .cmenu[aria-expanded="true"]{opacity:.7}
+  .fab{position:absolute;z-index:8;right:16px;bottom:max(10px,env(safe-area-inset-bottom,0px))}
+  /* 찾아보기: 조문 검색바를 질문 입력줄과 같은 아래 줄에 (오른쪽은 메뉴 원 버튼) */
+  #v-browse::after{content:"";position:fixed;z-index:6;left:0;right:0;bottom:0;height:calc(max(10px,env(safe-area-inset-bottom,0px)) + 50px);background:var(--bg)}
+  #vb-find{position:fixed;z-index:7;left:16px;right:70px;bottom:max(10px,env(safe-area-inset-bottom,0px));width:auto;height:44px;padding:0 16px;gap:10px;border-radius:22px;background:var(--barfill);color:var(--muted);font-size:15px}
+  #vb-find svg{width:19px;height:19px;color:var(--ink)}
+  #vb-find span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   .app[data-tab="ask"] .fab{display:none}
   .thread .col{padding-bottom:calc(var(--ch,72px) + var(--dk,0px) + var(--kbs,0px) + 14px)}
   /* 메뉴 목록 */
@@ -576,7 +587,7 @@ mark{background:var(--mark)}
   .apane{padding-top:6px}
   .adock{display:block;position:absolute;z-index:6;left:0;right:0;bottom:var(--ch,72px);padding:6px 12px 0;background:var(--bg);transform:translateY(calc(var(--kbs,0px) * -1))}
   .adock[hidden],html.kb .adock,html.kbup .adock,.app:not([data-tab="ask"]) .adock{display:none!important}
-  .adk{display:flex;gap:2px;padding:3px;border-radius:15px;background:var(--fill)}
+  .adk{display:flex;gap:2px;padding:3px;border-radius:15px;background:var(--barfill)}
   .adk button{flex:1 1 0;min-width:0;min-height:44px;padding:0 4px;border-radius:12px;font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .adk button[aria-selected="true"]{background:var(--ink);color:var(--bg);font-weight:700}
   .adk button:active{opacity:.7}
