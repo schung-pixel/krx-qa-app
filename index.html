@@ -280,13 +280,7 @@ mark{color:inherit;border-radius:3px;padding:0 1px}
 .toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
 .toast button{color:var(--blue);font-weight:600;padding:2px 10px;min-height:32px}
 
-/* 하단 탭: 질문 / 찾아보기 / 제개정 예고 */
-.tabbar{position:absolute;z-index:8;left:0;right:0;bottom:0;justify-content:center;gap:4px;padding:5px 8px max(6px,env(safe-area-inset-bottom,0px));border-top:.5px solid var(--sep)}
-html.kb .tabbar{display:none}
-.tabbar button{flex:0 1 120px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;padding-top:3px;font-size:11px;font-weight:500;color:var(--faint);border-radius:12px}
-.tabbar button svg{width:26px;height:26px}
-.tabbar button[aria-current="page"]{color:var(--blue);font-weight:600}
-.tabbar button:active{transform:scale(.95)}
+/* 화면 전환: 질문 / 찾아보기 / 제개정 */
 .app:not([data-tab="ask"]) :is(.thread,.hdr,.composer,.ptr,.menu,.mscrim){display:none!important}
 .view{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top,0px) + 14px) 0 calc(var(--tb,0px) + 28px)}
 .view .lt{line-height:1.2}
@@ -538,58 +532,58 @@ mark{background:var(--mark)}
 .glass{background-color:var(--gbase)!important;border:1px solid var(--sep)!important;box-shadow:none!important}
 .composer .cfield.glass{border-color:var(--fill)!important}
 .app .composer .cfield.glass:focus-within{border-color:var(--sep)!important}
-.tabbar{background-color:var(--bg)!important}
 .toast.glass{background-color:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)}
 .toast.glass button{color:var(--bg);text-decoration:underline;text-underline-offset:3px}
 .toast{width:max-content}.toast button{flex:none;white-space:nowrap}
 
-/* ===== 휴대폰 엄지 조작 개편 (T2 집중형, 2026.12.7) =====
-   하단 탭 4개(질문, 찾아보기, 제개정, 기록). 대화가 시작되면 탭 바를 내리고 머리줄 뒤로 가기로 복귀.
-   답변 항목 탭은 입력줄 바로 위(.adock). 키보드가 올라오면 탭 바와 항목 탭을 숨기고 입력줄만 키보드 위에 둔다.
+/* ===== 휴대폰 메뉴 원 버튼 (N1, 2026.12.7) =====
+   하단 탭 바 없이, 질문 화면은 입력줄 오른쪽, 다른 화면은 오른쪽 아래의 메뉴 원 버튼(.cmenu)으로 이동한다.
+   원 버튼 위로 작은 목록(#qmenu)이 떠서 질문, 찾아보기, 제개정, 기록과 조문 검색, 원문과 설정을 고른다.
+   답변 항목 탭은 입력줄 바로 위(.adock). 키보드가 올라오면 항목 탭을 숨기고 입력줄만 키보드 위에 둔다.
    PC(821px 이상)는 이전 구조(머리줄 메뉴, 답변 안 밑줄 탭) 그대로. */
-.cplus{display:none}
-.adock{display:none}
-@media (min-width:821px){.tabbar{display:none}}
+.cmenu,.adock{display:none}
+@keyframes qpop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@media (min-width:821px){.qmenu,.qscrim{display:none!important}}
 @media (max-width:820px){
-  .tabbar{display:flex;justify-content:space-around;gap:0;padding:3px 6px max(6px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--sep)}
-  .app.inconv[data-tab="ask"] .tabbar,html.kbup .tabbar{display:none}
-  .tabbar button{flex:1 1 0;max-width:120px;min-height:50px;justify-content:center;gap:2px;padding:2px 0 0;color:var(--muted)}
-  .tabbar button svg{width:24px;height:24px}
-  .tabbar button[aria-current="page"]{color:var(--ink);font-weight:700}
-  .tabbar button[aria-current="page"] svg{stroke-width:2.1}
-  /* 머리줄: 화면 제목과 뒤로 가기만 */
-  #b-who,#b-hist{display:none!important}
+  /* 머리줄: 홈은 제목만, 대화는 뒤로 가기만 */
+  #b-hist{display:none!important}
   .vtop{display:none}
-  .view{padding-top:calc(env(safe-area-inset-top,0px) + 30px)}
-  /* 입력줄: 탭 바 바로 위, 대화 중에는 바닥(안전 영역 반영) */
-  .composer{padding-bottom:8px}
-  .app.inconv .composer{padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+  .view{padding-top:calc(env(safe-area-inset-top,0px) + 30px);padding-bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 84px)}
+  /* 입력줄: 바닥(안전 영역 반영), 오른쪽에 메뉴 원 버튼 */
+  .composer{padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
   html.kb .composer,html.kbup .composer{padding-bottom:8px}
-  .cplus{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:22px;background:var(--fill);color:var(--ink)}
-  .cplus svg{width:22px;height:22px}
-  .cplus:active{opacity:.6}
-  .thread .col{padding-bottom:calc(var(--ch,72px) + var(--tb,0px) + var(--dk,0px) + var(--kbs,0px) + 14px)}
-  .thread.empty .col{padding-bottom:calc(var(--ch,72px) + var(--tb,0px) + var(--kbs,0px) + 24px)}
+  .composer .col{gap:10px}
+  .cmenu{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:22px;background:var(--fill);color:var(--ink)}
+  .cmenu svg{width:22px;height:22px}
+  .cmenu:active{opacity:.6}
+  .cmenu[aria-expanded="true"]{background:var(--ink);color:var(--bg);opacity:1}
+  .fab{position:absolute;z-index:8;right:16px;bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 8px);box-shadow:0 4px 14px rgba(0,0,0,.16)}
+  .app[data-tab="ask"] .fab{display:none}
+  .thread .col{padding-bottom:calc(var(--ch,72px) + var(--dk,0px) + var(--kbs,0px) + 14px)}
+  /* 메뉴 목록 */
+  .qscrim{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.3)}
+  .qmenu{outline:none;position:fixed;z-index:71;width:236px;padding:6px 0;border-radius:20px;border:1px solid var(--sep);background:var(--sheet);box-shadow:0 12px 32px rgba(0,0,0,.18);transform-origin:right bottom;animation:qpop .16s ease-out}
+  .qmenu button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 14px;font-size:16px;font-weight:500;color:var(--ink);text-align:left}
+  .qmenu button svg{width:21px;height:21px;color:var(--muted);flex:none}
+  .qmenu button .ck{margin-left:auto;width:18px;height:18px;color:var(--ink);visibility:hidden}
+  .qmenu button[aria-current="page"]{font-weight:700}
+  .qmenu button[aria-current="page"] svg{color:var(--ink)}
+  .qmenu button[aria-current="page"] .ck{visibility:visible}
+  .qmenu button:active{background:var(--fill)}
+  .qmenu .qsep{height:1px;background:var(--sep);margin:4px 14px}
   /* 답변 항목 탭: 답변 안 밑줄 탭 대신 입력줄 위 세그먼트 */
   .thread .atabs{display:none}
   .apane{padding-top:6px}
-  .adock{display:block;position:absolute;z-index:6;left:0;right:0;bottom:calc(var(--ch,72px) + var(--tb,0px));padding:6px 12px 0;background:var(--bg);transform:translateY(calc(var(--kbs,0px) * -1))}
+  .adock{display:block;position:absolute;z-index:6;left:0;right:0;bottom:var(--ch,72px);padding:6px 12px 0;background:var(--bg);transform:translateY(calc(var(--kbs,0px) * -1))}
   .adock[hidden],html.kb .adock,html.kbup .adock,.app:not([data-tab="ask"]) .adock{display:none!important}
   .adk{display:flex;gap:2px;padding:3px;border-radius:15px;background:var(--fill)}
   .adk button{flex:1 1 0;min-width:0;min-height:44px;padding:0 4px;border-radius:12px;font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .adk button[aria-selected="true"]{background:var(--ink);color:var(--bg);font-weight:700}
   .adk button:active{opacity:.7}
-  /* 찾아보기: 조문 검색 버튼을 탭 바 바로 위에 */
-  #v-browse{padding-bottom:calc(var(--tb,0px) + 86px)}
-  #vb-find{position:fixed;z-index:7;left:16px;right:16px;bottom:calc(var(--tb,0px) + 10px);width:auto;height:50px;padding:0 18px;gap:10px;border-radius:25px;border:1px solid var(--sep);background:var(--fill);color:var(--muted);font-size:15px}
-  #vb-find svg{width:20px;height:20px;color:var(--ink)}
-  #vb-find span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   /* 기록 화면 */
   #v-hist .grp{margin:0}
   #v-hist .ghead{margin-left:4px}
   #v-hist .segc button{min-height:36px}
-  /* + 메뉴 항목 높이 */
-  .menu button{min-height:48px}
 }
 </style>
 
@@ -612,12 +606,12 @@ mark{background:var(--mark)}
   </div>
   <form class="composer" id="cform" autocomplete="off">
     <div class="col">
-      <button class="cplus" id="b-plus" type="button" aria-label="조문 검색과 설정 메뉴" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
       <div class="cfield glass">
         <label for="cq" class="sr">질문</label>
         <textarea id="cq" rows="1" enterkeyhint="send" placeholder="질문하기"></textarea>
         <button class="send" id="csend" type="submit" aria-label="보내기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
       </div>
+      <button class="cmenu" id="b-mnu" type="button" aria-label="메뉴" aria-haspopup="menu" aria-expanded="false" aria-controls="qmenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
     </div>
     <p class="cnote" id="cnote" hidden></p>
   </form>
@@ -645,12 +639,7 @@ mark{background:var(--mark)}
       <button class="cell" type="button" id="vh-info"><span class="tx"><span class="t1">원문과 설정</span><span class="t3">Claude API, 규정 위계, 답변 방식</span></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.5 5 5-5 5"/></svg></button>
     </div>
   </div></section>
-  <nav class="tabbar" id="tabbar" aria-label="화면 전환">
-    <button type="button" data-tab="ask" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4z"/></svg>질문</button>
-    <button type="button" data-tab="browse" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h4v18H6a2 2 0 0 1-2-2z"/><path d="M10 3h4v18h-4M14 4.5l3.8-1 3.2 16.3-3.8 1z"/></svg>찾아보기</button>
-    <button type="button" data-tab="notice" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>제개정</button>
-    <button type="button" data-tab="hist" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>기록</button>
-  </nav>
+  <button class="cmenu fab" id="b-fab" type="button" aria-label="메뉴" aria-haspopup="menu" aria-expanded="false" aria-controls="qmenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
 </div>
 
 <div class="dscrim" id="dscrim"></div>
@@ -665,6 +654,16 @@ mark{background:var(--mark)}
   <div class="dfoot2"><span>화면 모드</span><div class="tgl" id="dr-theme" role="group" aria-label="화면 모드"><button type="button" data-t="light">라이트</button><button type="button" data-t="dark">다크</button></div></div>
 </nav>
 
+<div class="qscrim" id="qscrim" hidden></div>
+<div class="qmenu" id="qmenu" role="menu" aria-label="메뉴" tabindex="-1" hidden>
+  <button type="button" role="menuitem" data-q="ask" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4z"/></svg>질문<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+  <button type="button" role="menuitem" data-q="browse" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h4v18H6a2 2 0 0 1-2-2z"/><path d="M10 3h4v18h-4M14 4.5l3.8-1 3.2 16.3-3.8 1z"/></svg>찾아보기<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+  <button type="button" role="menuitem" data-q="notice" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>제개정<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+  <button type="button" role="menuitem" data-q="hist" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>기록<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+  <div class="qsep" role="separator"></div>
+  <button type="button" role="menuitem" data-q="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>조문 검색</button>
+  <button type="button" role="menuitem" data-q="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>원문과 설정</button>
+</div>
 <div class="scrim" id="scrim"></div>
 <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
@@ -776,7 +775,7 @@ document.addEventListener("focusin", e => { if (e.target.matches("textarea,input
 /* 입력줄·머리줄 높이를 대화 여백에 반영 */
 function setTB(){ const tb = $("tabbar"); document.documentElement.style.setProperty("--tb", (document.documentElement.matches(".kb,.kbup") || !tb ? 0 : tb.offsetHeight) + "px"); }
 const ro = new ResizeObserver(() => { const r = document.documentElement.style; r.setProperty("--ch", $("cform").offsetHeight + "px"); r.setProperty("--hh", document.querySelector(".hdr").offsetHeight - 0 + "px"); r.setProperty("--dk", $("adock").offsetHeight + "px"); setTB(); });
-ro.observe($("cform")); ro.observe(document.querySelector(".hdr")); ro.observe($("tabbar")); ro.observe($("adock"));
+ro.observe($("cform")); ro.observe(document.querySelector(".hdr")); ro.observe($("adock"));
 let atBottom = true;
 let lastTop = 0, upT = 0;
 function onThreadScroll(){ const th = $("thread"), app = $("app"), top = th.scrollTop; atBottom = th.scrollHeight - top - th.clientHeight < 48; app.classList.toggle("scrolled", top > 8);
@@ -812,15 +811,16 @@ $("adock").addEventListener("click", e => { const b = e.target.closest("[data-dk
   syncDock(); });
 
 /* ---------- 뒤로 가기(Android, 브라우저): 열린 것부터 차례로 닫기 ----------
-   겹: 다른 탭(질문 외) 1, 대화 화면 1, 시트마다 1, 왼쪽 메뉴 1, + 메뉴 1. 겹 수만큼 이력 항목을 쌓고, 뒤로 가기 한 번에 맨 위 겹 하나를 닫는다. */
+   겹: 다른 탭(질문 외) 1, 대화 화면 1, 시트마다 1, 왼쪽 메뉴 1, + 메뉴 1, 휴대폰 메뉴 목록 1. 겹 수만큼 이력 항목을 쌓고, 뒤로 가기 한 번에 맨 위 겹 하나를 닫는다. */
 let hdep = 0, hskip = false, hT = 0, hon = true;
 try{ history.replaceState({ kqa:0 }, ""); }catch(e){ hon = false; }
-function layers(){ return (tab !== "ask" ? 1 : 0) + (tab === "ask" && curConv && curConv.turns.length ? 1 : 0) + stack.length + ($("drawer").classList.contains("show") ? 1 : 0) + ($("menu").classList.contains("show") ? 1 : 0); }
+function layers(){ return (tab !== "ask" ? 1 : 0) + (tab === "ask" && curConv && curConv.turns.length ? 1 : 0) + stack.length + ($("drawer").classList.contains("show") ? 1 : 0) + ($("menu").classList.contains("show") ? 1 : 0) + ($("qmenu").hidden ? 0 : 1); }
 function hsync(){ if (!hon) return; clearTimeout(hT); hT = setTimeout(() => { if (hskip) return; const d = layers();
   try{ if (d > hdep){ while (hdep < d){ hdep++; history.pushState({ kqa:hdep }, ""); } }
     else if (d < hdep){ hskip = true; const k = hdep - d; hdep = d; history.go(-k); } }catch(e){ hon = false; } }, 0); }
 function closeLayer(){
-  if ($("menu").classList.contains("show")) closeMenu();
+  if (!$("qmenu").hidden) closeQ(false);
+  else if ($("menu").classList.contains("show")) closeMenu();
   else if ($("drawer").classList.contains("show")) closeDrawer();
   else if (stack.length) closeTop();
   else if (tab === "ask" && curConv && curConv.turns.length) goHome();
@@ -1050,12 +1050,29 @@ document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (
 
 /* ---------- + 메뉴 ---------- */
 function openMenu(){
-  $("menu").classList.add("show"); $("mscrim").hidden = false; $("b-plus").setAttribute("aria-expanded", "true"); setTimeout(() => $("menu").querySelector("button").focus({ preventScroll:true }), 60); hsync(); }
-function closeMenu(){ const was = $("menu").classList.contains("show"); $("menu").classList.remove("show"); $("mscrim").hidden = true; $("b-plus").setAttribute("aria-expanded", "false"); if (was) hsync(); }
-$("b-plus").addEventListener("click", () => { if ($("menu").classList.contains("show")) closeMenu(); else openMenu(); });
+  $("menu").classList.add("show"); $("mscrim").hidden = false; setTimeout(() => $("menu").querySelector("button").focus({ preventScroll:true }), 60); hsync(); }
+function closeMenu(){ const was = $("menu").classList.contains("show"); $("menu").classList.remove("show"); $("mscrim").hidden = true; if (was) hsync(); }
 $("mscrim").onclick = closeMenu;
 $("menu").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; const m = b.dataset.m; closeMenu();
   if (m === "find") openFind({}, $("cq")); else if (m === "info") openSheet("sh-info", $("cq")); });
+
+/* ---------- 휴대폰 메뉴 원 버튼과 목록 ---------- */
+let qOpener = null;
+function placeQ(){ const m = $("qmenu"); if (m.hidden || !qOpener) return; const r = qOpener.getBoundingClientRect();
+  m.style.right = Math.max(8, Math.round(innerWidth - r.right)) + "px"; m.style.bottom = Math.max(8, Math.round(innerHeight - r.top + 8)) + "px"; }
+function openQ(op){ closeMenu(); const m = $("qmenu"); qOpener = op;
+  m.querySelectorAll("[data-q]").forEach(b => { if (b.hasAttribute("aria-current")) b.setAttribute("aria-current", b.dataset.q === tab ? "page" : "false"); });
+  m.hidden = false; $("qscrim").hidden = false; placeQ();
+  $$(".cmenu").forEach(b => b.setAttribute("aria-expanded", b === op ? "true" : "false"));
+  setTimeout(() => m.focus({ preventScroll:true }), 30); hsync(); }
+function closeQ(refocus){ const m = $("qmenu"); if (m.hidden) return; m.hidden = true; $("qscrim").hidden = true; $$(".cmenu").forEach(b => b.setAttribute("aria-expanded", "false"));
+  if (refocus && qOpener && document.contains(qOpener) && qOpener.offsetParent) qOpener.focus({ preventScroll:true }); qOpener = null; hsync(); }
+$$(".cmenu").forEach(b => b.addEventListener("click", e => { if (!$("qmenu").hidden) closeQ(true); else openQ(e.currentTarget); }));
+$("qscrim").onclick = () => closeQ(true);
+$("qmenu").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (!b) return; const k = b.dataset.q, op = qOpener; closeQ(false);
+  if (k === "find") openFind({}, op); else if (k === "info") openSheet("sh-info", op); else setTab(k); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("qmenu").hidden){ e.stopImmediatePropagation(); closeQ(true); } }, true);
+addEventListener("resize", placeQ); if (window.visualViewport) visualViewport.addEventListener("resize", placeQ);
 
 /* ---------- 테마 ---------- */
 function applyTheme(t){ const r = document.documentElement; if (t === "light" || t === "dark") r.setAttribute("data-theme", t); else r.removeAttribute("data-theme");
@@ -1550,8 +1567,8 @@ function sectionize(html, seen = new Set(), expanded = false){
 function cleanTool(t){ const i = String(t).lastIndexOf("**결론**"); return (i > 0 ? t.slice(i) : String(t)).trim(); }
 function liveText(t){ const s = String(t || ""); const i = s.lastIndexOf("**결론**"); return i >= 0 ? s.slice(i).trim() : ""; }
 const ERRCOPY = {
-  no_key:"Claude API 키가 없습니다. 메뉴 > 설정(휴대폰은 기록 > 원문과 설정)에서 키를 입력해 주세요. 조문 검색은 키 없이 쓸 수 있습니다.",
-  bad_key:"API 키가 거부되었습니다. 메뉴 > 설정(휴대폰은 기록 > 원문과 설정)에서 키를 확인해 주세요.",
+  no_key:"Claude API 키가 없습니다. 메뉴 > 설정(휴대폰은 메뉴 원 버튼 > 원문과 설정)에서 키를 입력해 주세요. 조문 검색은 키 없이 쓸 수 있습니다.",
+  bad_key:"API 키가 거부되었습니다. 메뉴 > 설정(휴대폰은 메뉴 원 버튼 > 원문과 설정)에서 키를 확인해 주세요.",
   no_credit:"Anthropic API 크레딧 잔액이 부족합니다. Claude Console(platform.claude.com)에서 충전한 뒤 다시 질문해 주세요.",
   overloaded:"Claude 서버가 혼잡합니다. 잠시 뒤 다시 질문해 주세요.",
   network:"네트워크 연결을 확인해 주세요. 조문 검색은 오프라인에서도 쓸 수 있습니다.",
@@ -2230,7 +2247,6 @@ function setTab(t, keepScroll){
   if (!["ask","browse","notice","hist"].includes(t) || (t === "hist" && !MQ.matches)) t = "ask";
   const same = tab === t; tab = t; $("app").dataset.tab = t;
   $("v-browse").hidden = t !== "browse"; $("v-notice").hidden = t !== "notice"; $("v-hist").hidden = t !== "hist";
-  $$("#tabbar button").forEach(b => b.setAttribute("aria-current", b.dataset.tab === t ? "page" : "false"));
   store.set("kqa-tab", t); closeMenu();
   if (t === "browse"){ renderBrowse(); if (same && !keepScroll) $("v-browse").scrollTo({ top:0, behavior:"smooth" }); }
   else if (t === "notice"){ renderNotice(); if (same && !keepScroll) $("v-notice").scrollTo({ top:0, behavior:"smooth" }); }
@@ -2239,7 +2255,6 @@ function setTab(t, keepScroll){
   syncDock(); hsync();
 }
 MQ.addEventListener("change", () => { if (!MQ.matches && tab === "hist") setTab("ask"); syncDock(); });
-$("tabbar").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
 const fmtAgo = ts => { const d = new Date(ts), n = new Date(); const y = new Date(n); y.setDate(n.getDate() - 1);
   return d.toDateString() === n.toDateString() ? "오늘" : d.toDateString() === y.toDateString() ? "어제" : `${d.getMonth()+1}.${d.getDate()}`; };
 const artTitle = c => { const m = /\(([^)]*)\)/.exec(cleanLabel(c.a)); return m ? m[1] : ""; };
