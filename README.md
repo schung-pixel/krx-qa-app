@@ -29,6 +29,11 @@ Claude 아티팩트 "상장규정 Q&A"를 서버 없는 PWA로 옮긴 것입니�
 - 뒤로 가기는 메뉴 목록, 시트, 대화 화면, 다른 화면 순으로 하나씩 닫습니다.
 - PC 화면(821px 이상)은 머리줄 메뉴와 답변 안 밑줄 탭을 그대로 씁니다.
 
+## Muse 연동 (muse 폴더)
+- 다른 AI 에이전트(Meta Muse)가 저장소를 내려받아 앱과 같은 원문으로 답하게 하는 도구입니다. `muse/GUIDE.md`가 답변 지침, `muse/search.py`가 검색 도구입니다.
+- 도구는 `corpus`와 `index.html`(동의어, 검색 가중치, 개정 안내, 수록 범위)을 직접 읽으므로 원문을 바꿀 때 따로 고칠 것이 없습니다.
+- 앱을 고친 뒤에는 `python3 muse/search.py check`로 도구가 정상인지 확인합니다. 조각 ID(c7899, c7900, c7902)를 바꾸면 `muse/GUIDE.md`도 맞춥니다.
+
 ## 배포
 정적 파일뿐이라 GitHub Pages, Cloudflare Pages 등 어디든 올리면 됩니다. 로컬 확인은 `python3 -m http.server` 후 `http://localhost:8000`.
 
