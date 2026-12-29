@@ -2308,7 +2308,9 @@ function refChip(d, a){ const c = CH.find(x => x.d === d && x.k === "art" && x.a
   return `<button class="cite" type="button" data-id="${c.id}"><span>${esc(docName(d).replace(/^코스닥\s+/, ""))} ${esc(a)}</span></button>`; }
 function noticeHTML(n){ const [cls, lab] = NST[n.st] || ["", n.st]; const refs = n.refs.map(([d, a]) => refChip(d, a)).join("");
   return `<article class="ncell"><div class="nb"><span class="badge ${cls}">${esc(lab)}</span><span class="badge">${esc(n.org)}</span></div><h4>${esc(n.title)}</h4><p class="ns">${esc(n.sum)}</p><p class="nw">${n.when.map(esc).join("<br>")}</p>${refs ? `<div class="nr">${refs}</div>` : ""}<div class="nf">${n.src.map(([t, u]) => /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : "").join("")}${sampleFn ? `<button type="button" data-nask="${n.id}">이 내용으로 질문</button>` : ""}</div></article>`; }
-/* ---------- KRX 법무포털 자동 수집 목록(GitHub krx-rule-feed, 평일 1회) ---------- */
+/* ---------- KRX 법무포털 자동 수집 목록(GitHub krx-rule-feed, 사용자 PC에서 평일 1회) ---------- */
+const FEED_STALE = 7; // 마지막 확인 뒤 이 날수를 넘기면 수집 중단으로 표시
+const feedAge = () => { const t = FEED_ST && Date.parse(FEED_ST.checked_at); return t ? Math.floor((Date.now() - t) / 864e5) : 0; };
 const FEED_URL = "https://raw.githubusercontent.com/schung-pixel/krx-rule-feed/main/data/";
 const FEED_PAGE = "https://github.com/schung-pixel/krx-rule-feed";
 let FEED = store.get("kqa-feed", null), FEED_ST = store.get("kqa-feed-st", null), feedErr = false, feedAll = !!store.get("kqa-feed-all", false);
@@ -2334,7 +2336,8 @@ function feedHead(kind){
     + `<div class="ychips" style="margin:0 0 8px"><button type="button" data-fall="0" aria-pressed="${!feedAll}">코스닥, 공통</button><button type="button" data-fall="1" aria-pressed="${feedAll}">거래소 전체 ${n}</button></div>`
     + (feedErr && !FEED ? `<p class="gfoot">자동 수집 목록을 불러오지 못했습니다. 네트워크를 확인하거나 <a href="${FEED_PAGE}" target="_blank" rel="noopener">수집 저장소</a>에서 보세요.</p>` : "")
     + (FEED && !shown ? `<p class="gfoot">코스닥 관련 항목이 없습니다. 「거래소 전체」를 눌러 보세요.</p>` : "")
-    + (st ? `<p class="gfoot" style="margin:0 4px 8px">${st}${feedErr ? ", 지금은 저장된 목록을 보여 줍니다" : ""}. 평일 오전 8시에 법무포털을 확인합니다.</p>` : "");
+    + (st ? `<p class="gfoot" style="margin:0 4px 8px">${st}${feedErr ? ", 지금은 저장된 목록을 보여 줍니다" : ""}. ${feedAge() > FEED_STALE ? "" : "평일마다 PC에서 법무포털을 확인합니다."}</p>` : "")
+    + (feedAge() > FEED_STALE ? `<p class="gfoot" style="margin:0 4px 8px"><span class="badge r">수집 중단</span>${feedAge()}일째 새로 확인하지 못했습니다. 이후 개정은 이 목록에 없을 수 있습니다. 수집용 PC가 켜져 있는지 확인하세요.</p>` : "");
 }
 function feedNoticeHTML(i){
   const open = i.due && i.due >= todayISO();
@@ -2422,7 +2425,7 @@ function renderNotice(){
   let h = "";
   if (nseg === "pre"){
     const pend = NOTICES.filter(n => !n.app);
-    h = `<p class="gfoot" style="margin:0 4px 14px">거래소 규정은 KRX 법무포털 목록을 매 평일 자동으로 받아 옵니다. 금융위, 금투협, 법령과 요지 정리는 ${NOTICE_AT} 점검 기준이며, Claude 대화에서 갱신을 요청하면 다시 점검합니다.</p>`;
+    h = `<p class="gfoot" style="margin:0 4px 14px">거래소 규정은 KRX 법무포털 목록을 평일마다 수집용 PC에서 받아 옵니다. 금융위, 금투협, 법령과 요지 정리는 ${NOTICE_AT} 점검 기준이며, Claude 대화에서 갱신을 요청하면 다시 점검합니다.</p>`;
     if (pend.length) h += `<div class="nbanner"><b>앱 원문에 아직 반영되지 않은 변경 ${pend.length}건</b><span>이 규정을 근거로 한 답변은 아래 내용을 함께 확인하세요. 질문 답변에도 이 내용이 안내됩니다.</span></div>`;
     h += feedHTML("notice");
     h += `<h3 class="ghead">정리된 예고, 개편 추진, 미반영 시행 (${NOTICE_AT} 점검)</h3><div class="grp">${pend.map(noticeHTML).join("")}</div>`;
