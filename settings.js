@@ -21,22 +21,20 @@
   .apiset .rows button{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:8px 12px;border-radius:16px;font-size:15px;text-align:left}
   .apiset .rows button span{margin-left:auto;font-size:13px;font-weight:400;color:var(--sub)}
   .apiset .rows button[aria-checked="true"]{background:var(--sel);font-weight:700}
-  .apiset .segc{width:100%;margin:0}`;
+  .apiset .segc{width:100%;margin:0}
+  .apiset .ghead{margin-top:20px!important}
+  .apiset .need{margin:6px 0 12px;border-color:var(--on)}.apiset .need[hidden]{display:none}`;
   document.head.appendChild(css);
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
   const mask = k => k ? k.slice(0, 10) + "…" + k.slice(-4) : "";
-  const wrap = document.createElement("div");
-  wrap.className = "apiset";
-  wrap.innerHTML = `
-    <h3 class="ghead" style="margin-top:6px">Claude API</h3>
+  /* 자주 바꾸는 모델과 노력 수준은 화면 모드 아래, 한 번 넣으면 되는 API 키는 맨 아래 */
+  const box = html => { const d = document.createElement("div"); d.className = "apiset"; d.innerHTML = html; return d; };
+  shb.insertBefore(box(`
+    <button class="grp cell need" id="api-need" type="button" hidden><span class="tx"><span class="t1 b">API 키를 넣어 주세요</span><span class="t3">키가 있어야 질문할 수 있습니다. 누르면 입력하는 곳으로 갑니다</span></span></button>`), shb.firstChild);
+  shb.insertBefore(box(`
+    <h3 class="ghead">답변</h3>
     <div class="grp">
-      <div class="cell">
-        <span class="lab2">API 키는 이 기기에만 저장되며 api.anthropic.com 외에는 보내지 않습니다</span>
-        <div class="row"><input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"><button class="btn" id="api-save" type="button">저장</button></div>
-        <div class="row" style="margin-top:6px"><button class="btn sub" id="api-test" type="button">연결 확인</button><button class="btn sub" id="api-del" type="button">키 지우기</button></div>
-        <span class="st" id="api-st"></span>
-      </div>
       <div class="cell">
         <span class="lab2">모델</span>
         <div class="rows" id="api-model" role="radiogroup" aria-label="모델">${A.MODELS.map(m => `<button type="button" role="radio" data-v="${m.id}">${esc(m.name)}<span>${esc(m.note.replace("·", ", "))}</span></button>`).join("")}</div>
@@ -45,15 +43,26 @@
         <span class="lab2">노력 수준은 높을수록 꼼꼼하지만 느리고 크레딧을 더 씁니다</span>
         <div class="segc" id="api-effort" role="group" aria-label="노력 수준">${A.EFFORTS.map(([v, n]) => `<button type="button" data-v="${v}">${n}${v === "medium" ? "(기본)" : ""}</button>`).join("")}</div>
       </div>
+    </div>`), document.getElementById("set-docs"));
+  const keyBox = shb.appendChild(box(`
+    <h3 class="ghead">Claude API 키</h3>
+    <div class="grp">
+      <div class="cell">
+        <span class="lab2">API 키는 이 기기에만 저장되며 api.anthropic.com 외에는 보내지 않습니다</span>
+        <div class="row"><input id="api-key" type="password" autocomplete="off" spellcheck="false" aria-label="Claude API 키" placeholder="sk-ant-…"><button class="btn" id="api-save" type="button">저장</button></div>
+        <div class="row" style="margin-top:6px"><button class="btn sub" id="api-test" type="button">연결 확인</button><button class="btn sub" id="api-del" type="button">키 지우기</button></div>
+        <span class="st" id="api-st"></span>
+      </div>
     </div>
-    <p class="gfoot">키는 Claude Console(platform.claude.com) &gt; API Keys에서 만듭니다. 사용 한도는 Console에서 정해 두시기를 권합니다.</p>`;
-  shb.insertBefore(wrap, shb.firstChild);
+    <p class="gfoot">키는 Claude Console(platform.claude.com) &gt; API Keys에서 만듭니다. 사용 한도는 Console에서 정해 두시기를 권합니다.</p>`));
 
   const $ = id => document.getElementById(id);
   const st = (t, cls) => { const e = $("api-st"); e.textContent = t; e.className = "st" + (cls ? " " + cls : ""); };
-  const refresh = () => { const k = A.getKey(); $("api-key").value = ""; $("api-key").placeholder = k ? `저장됨 ${mask(k)}` : "sk-ant-…"; if (!k) st("키가 없습니다. 조문 검색만 쓸 수 있습니다."); };
+  const refresh = () => { const k = A.getKey(); $("api-need").hidden = !!k; $("api-key").value = ""; $("api-key").placeholder = k ? `저장됨 ${mask(k)}` : "sk-ant-…"; if (!k) st("키가 없습니다. 조문 검색만 쓸 수 있습니다."); };
   const pick = (id, attr, get, key) => { const box = $(id), draw = () => box.querySelectorAll("[data-v]").forEach(b => b.setAttribute(attr, String(b.dataset.v === get())));
     box.addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b){ A.ls.set(key, b.dataset.v); draw(); } }); draw(); };
+  const toKey = () => { shb.scrollTop += keyBox.getBoundingClientRect().top - shb.getBoundingClientRect().top; };
+  $("api-need").onclick = () => { toKey(); $("api-key").focus({ preventScroll:true }); };
   pick("api-model", "aria-checked", A.getModel, A.K_MODEL);
   pick("api-effort", "aria-pressed", A.getEffort, A.K_EFFORT);
   $("api-save").onclick = () => { const v = $("api-key").value.trim(); if (!v){ st("키를 입력해 주세요.", "bad"); return; } A.ls.set(A.K_KEY, v); refresh(); st("저장했습니다. 연결 확인을 눌러 보세요.", "ok"); };

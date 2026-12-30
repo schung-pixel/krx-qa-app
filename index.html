@@ -527,7 +527,7 @@ mark{background:var(--mark)}
 
 /* ===== 휴대폰 화면 (N1, 2026.12.7. 이동은 2026.12.31부터 하단 탭 바) =====
    아래 알약 탭 바(#tabbar)로 질문, 찾아보기, 제개정, 기록을 오간다. 입력줄과 조문 검색바는 탭 바 바로 위에 둔다.
-   조문 검색과 원문과 설정은 오른쪽 위 원 버튼(#topact). 대화 화면에서는 탭 바를 숨기고 이어서 질문 입력줄만 둔다.
+   조문 검색과 설정은 오른쪽 위 원 버튼(#topact). 대화 화면에서는 탭 바를 숨기고 이어서 질문 입력줄만 둔다.
    답변 항목 탭은 입력줄 바로 위(.adock). 키보드가 올라오면 항목 탭을 숨기고 입력줄만 키보드 위에 둔다.
    PC(821px 이상)는 이전 구조(머리줄 메뉴, 답변 안 밑줄 탭) 그대로. */
 .adock,.tabbar,.topact{display:none}
@@ -727,6 +727,15 @@ html.kb .sheet{bottom:var(--kb)}
 .sfield svg{width:24px;height:24px;color:var(--fg)}
 .xs{width:48px;height:48px}.xs svg{width:20px;height:20px;color:var(--sub)}
 .xs path{stroke:var(--card)}
+.sgo{order:3;position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border-radius:50%;background:var(--go);color:var(--goi)}
+.sfield .sgo svg{width:20px;height:20px;color:inherit}
+.sheet .fback{display:none}
+.fold summary{list-style:none;cursor:pointer}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary .chev{transition:transform .15s ease-out}
+.fold[open] summary .chev{transform:rotate(90deg)}
+.fold+.fold,.fold .cell+.cell,.fold summary+.cell{position:relative}
+.fold+.fold::before,.fold summary+.cell::before{content:"";position:absolute;z-index:1;top:0;left:20px;right:20px;border-top:1px solid var(--line)}
 .dscrim{background:var(--dim)}
 .toast{bottom:calc(var(--kb) + max(var(--ch,72px),84px) + var(--tb,0px) + 12px);border-radius:18px;padding:8px 16px;font-size:13px}
 
@@ -778,10 +787,35 @@ html.kb .sheet{bottom:var(--kb)}
   .composer,.adock{background:none;pointer-events:none}
   .composer .cfield,.composer .cnote,.adk{pointer-events:auto}
   .composer::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:calc(4px - var(--dk,0px));bottom:calc(var(--tb,0px) * -1);background:linear-gradient(transparent,var(--fade2) 62px);pointer-events:none}
-  #v-browse::after{height:calc(var(--tb,82px) + 60px);background:linear-gradient(transparent,var(--fade2) 62px);pointer-events:none}
-  #v-notice::after,#v-hist::after{content:"";position:fixed;z-index:6;left:0;right:0;bottom:0;height:var(--tb,82px);background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 86%,transparent));pointer-events:none}
-  #vb-find{left:16px;right:16px;bottom:var(--tb,82px);height:52px;padding:0 16px;border:0;border-radius:24px;background:var(--field);box-shadow:var(--lift);color:var(--ph);font-size:16px}
-  #vb-find svg{width:23px;height:23px}
+  #v-browse::after,#v-notice::after{content:"";position:fixed;z-index:6;left:0;right:0;bottom:0;height:calc(var(--tb,82px) + 60px);background:linear-gradient(transparent,var(--fade2) 62px);pointer-events:none}
+  #v-hist::after{content:"";position:fixed;z-index:6;left:0;right:0;bottom:0;height:var(--tb,82px);background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 86%,transparent));pointer-events:none}
+  /* 조문 검색창은 질문 입력줄과 같은 모양: 왼쪽 안내 글자, 오른쪽 둥근 버튼 */
+  #vb-find{left:16px;right:16px;bottom:var(--tb,82px);flex-direction:row-reverse;justify-content:space-between;height:52px;padding:0 8px 0 16px;border:0;border-radius:24px;background:var(--field);box-shadow:var(--lift);color:var(--ph);font-size:16px}
+  #vb-find svg,.sgo{width:36px;height:36px;padding:9px;border-radius:50%;background:var(--go);color:var(--goi)}
+  /* 제개정의 예고, 최근 시행 막대도 같은 자리, 같은 크기 */
+  #vn-seg{position:fixed;z-index:7;left:16px;right:16px;bottom:var(--tb,82px);height:52px;margin:0;padding:4px;border:0;border-radius:24px;box-shadow:var(--lift)}
+  #vn-seg button{height:44px;border-radius:20px;font-size:15px;line-height:44px}
+  #vn-seg button::after{inset:-4px 0}
+  #v-notice{padding-bottom:calc(var(--tb,82px) + 88px)}
+  /* 조문 검색 화면: 시트가 아니라 화면 전체를 쓰고, 검색창은 누르기 전과 같은 아래쪽에 둔다 */
+  #sh-find,html.kb #sh-find{bottom:var(--kb);height:var(--vvh);max-height:none;max-width:none;justify-content:flex-end;padding-bottom:max(16px,env(safe-area-inset-bottom,0px));border:0;border-radius:0;background:var(--bg);transform:none;opacity:0;transition:opacity .15s ease-out,visibility 0s .15s}
+  #sh-find.show{opacity:1;transition:opacity .15s ease-out}
+  html.kb #sh-find,html.kbup #sh-find{padding-bottom:8px}
+  #sh-find .grab{display:none}
+  #sh-find .shd{position:absolute;z-index:2;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 10px);display:block;height:48px;min-height:0;padding:0 16px;pointer-events:none}
+  #sh-find .fback{display:grid;margin:0;pointer-events:auto}
+  #sh-find h2{position:absolute;top:0;left:50%;transform:translateX(-50%);height:48px;padding:0 17px;border-radius:24px;font-size:17px;font-weight:600;line-height:48px;transition:background-color .15s ease-out,box-shadow .15s ease-out}
+  #sh-find.sc h2{background:var(--tact);box-shadow:var(--lift2)}
+  #sh-find::before,#sh-find::after{content:"";position:absolute;z-index:1;left:0;right:0;pointer-events:none}
+  #sh-find::before{top:0;height:calc(env(safe-area-inset-top,0px) + 40px);background:linear-gradient(var(--fade),transparent)}
+  #sh-find::after{bottom:0;height:calc(max(16px,env(safe-area-inset-bottom,0px)) + 134px);background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 94%,transparent) 44px)}
+  #sh-find .shb{position:absolute;inset:0;padding:calc(env(safe-area-inset-top,0px) + 70px) 16px calc(max(16px,env(safe-area-inset-bottom,0px)) + 128px)}
+  #sh-find .scope{order:1;position:relative;z-index:2;margin:0;padding:10px 16px;gap:8px}
+  #sh-find .scope button[aria-pressed="false"]{background:var(--nav)}
+  #sh-find .sfield{order:2;position:relative;z-index:2;height:52px;margin:0 16px;padding:0 8px 0 16px;gap:4px;border:0;border-radius:24px;background:var(--field);box-shadow:var(--lift)}
+  #sh-find .sfield input::placeholder{color:var(--ph)}
+  .sgo::after{content:"";position:absolute;inset:-6px}
+  .sfield .sgo svg{width:18px;height:18px;color:inherit}
   /* 하단 탭 바, 입력줄, 위쪽 버튼의 크기와 색은 듀엣 앱 화면을 재서 맞췄다 (2026.12.31) */
   .tabbar{display:block;position:absolute;z-index:7;left:0;right:0;bottom:0;padding:12px 16px max(10px,env(safe-area-inset-bottom,0px));pointer-events:none}
   .tbin{position:relative;display:flex;height:60px;padding:4px 3px;border:1px solid var(--navl);border-radius:30px;background:var(--nav);box-shadow:var(--lift);pointer-events:auto}
@@ -822,7 +856,8 @@ html.kb .sheet{bottom:var(--kb)}
   .adk button[aria-selected="true"]{background:var(--knob);color:var(--knob-ink)}
   #v-hist .ghead{margin-left:4px}
 }
-@media (min-width:821px){.sbtn{height:56px;padding:0 18px;border:1px solid var(--line);border-radius:28px;background:var(--card);color:var(--sub);font-size:15px}.sbtn svg{width:24px;height:24px;color:var(--fg)}}
+@media (min-width:821px){.sbtn{height:56px;padding:0 18px;border:1px solid var(--line);border-radius:28px;background:var(--card);color:var(--sub);font-size:15px}.sbtn{flex-direction:row-reverse;justify-content:space-between;padding:0 8px 0 18px}.sbtn svg{width:40px;height:40px;padding:10px;border-radius:50%;background:var(--go);color:var(--goi)}.sheet .sfield{padding:0 8px 0 18px}
+  #vn-seg{height:48px;border-radius:24px}#vn-seg button{height:40px;border-radius:20px;font-size:15px;line-height:40px}#vn-seg button::after{inset:-4px 0}}
 </style>
 
 <div class="app" id="app">
@@ -830,7 +865,7 @@ html.kb .sheet{bottom:var(--kb)}
   <div class="ptr glass" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span class="spin"></span><span id="ptr-t">당겨서 다시 답변</span></div>
   <header class="hdr">
     <div class="col">
-      <button class="htitle" id="b-who" type="button" aria-label="원문과 설정">상장규정</button>
+      <button class="htitle" id="b-who" type="button" aria-label="설정">상장규정</button>
       <button class="hback" id="b-back" type="button" aria-label="새 질문" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
       <span class="hsp"></span>
       <div class="hhid" hidden><button class="gbtn" id="b-find" type="button" aria-label="조문 검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="gbtn" id="b-new" type="button" aria-label="새 질문"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M17.5 3.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></button></div>
@@ -840,7 +875,7 @@ html.kb .sheet{bottom:var(--kb)}
   <div class="mscrim" id="mscrim" hidden></div>
   <div class="menu glass" id="menu" role="menu" aria-label="메뉴">
     <button type="button" role="menuitem" data-m="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>조문 검색<span class="sub">사용량 없음</span></button>
-    <button type="button" role="menuitem" data-m="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h4v18H6a2 2 0 0 1-2-2z"/><path d="M10 3h4v18h-4M14 4.5l3.8-1 3.2 16.3-3.8 1z"/></svg>원문과 설정</button>
+    <button type="button" role="menuitem" data-m="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h4v18H6a2 2 0 0 1-2-2z"/><path d="M10 3h4v18h-4M14 4.5l3.8-1 3.2 16.3-3.8 1z"/></svg>설정</button>
   </div>
   <form class="composer" id="cform" autocomplete="off">
     <div class="col">
@@ -856,7 +891,7 @@ html.kb .sheet{bottom:var(--kb)}
   <section class="view" id="v-browse" hidden aria-labelledby="vb-t"><div class="col">
     <div class="vtop"><button class="mbtn" type="button" data-menu aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
     <h1 class="lt" id="vb-t">찾아보기</h1>
-    <button class="sbtn" id="vb-find" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>조문, 키워드 (예: 의무보유, 세칙 제28조)</span></button>
+    <button class="sbtn" id="vb-find" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>조문 검색</span></button>
     <div id="vb-body"></div>
   </div></section>
   <section class="view" id="v-notice" hidden aria-labelledby="vn-t"><div class="col">
@@ -869,12 +904,6 @@ html.kb .sheet{bottom:var(--kb)}
   <section class="view" id="v-hist" hidden aria-labelledby="vh-t"><div class="col">
     <h1 class="lt" id="vh-t">기록</h1>
     <div id="vh-body"></div>
-    <h3 class="ghead">설정</h3>
-    <div class="grp">
-      <div class="cell"><span class="tx t1">화면 모드</span><div class="segc" id="vh-theme" role="group" aria-label="화면 모드"><button type="button" data-t="auto">자동</button><button type="button" data-t="light">라이트</button><button type="button" data-t="dark">다크</button></div></div>
-      <button class="cell" type="button" id="vh-docs"><span class="tx"><span class="t1">수록 원문</span></span><span class="val" id="vh-docs-n"></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.5 5 5-5 5"/></svg></button>
-      <button class="cell" type="button" id="vh-info"><span class="tx"><span class="t1">원문과 설정</span><span class="t3">Claude API, 규정 위계, 답변 방식</span></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.5 5 5-5 5"/></svg></button>
-    </div>
   </div></section>
   <nav class="tabbar" id="tabbar" aria-label="화면 이동"><div class="tbin">
     <button type="button" data-tb="ask" aria-label="질문"><svg class="o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2H3l2.5-2.7A9.2 9.2 0 1 1 12 21.2z"/></svg><svg class="f" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2H3l2.5-2.7A9.2 9.2 0 1 1 12 21.2z"/></svg></button>
@@ -882,7 +911,7 @@ html.kb .sheet{bottom:var(--kb)}
     <button type="button" data-tb="notice" aria-label="제개정"><svg class="o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 9.4a6.4 6.4 0 0 1 12.8 0c0 5.6 2.4 7.6 2.4 7.6H3.2s2.4-2 2.4-7.6z"/><path d="M9.8 20.4a2.4 2.4 0 0 0 4.4 0"/></svg><svg class="f" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 9.4a6.4 6.4 0 0 1 12.8 0c0 5.6 2.4 7.6 2.4 7.6H3.2s2.4-2 2.4-7.6z"/><path d="M9.8 20.4a2.4 2.4 0 0 0 4.4 0" fill="none"/></svg></button>
     <button type="button" data-tb="hist" aria-label="기록"><svg class="o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 6.8V12l3.4 2.1"/></svg><svg class="f" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 6.8V12l3.4 2.1" fill="none" stroke="var(--navon)"/></svg></button>
   </div></nav>
-  <div class="topact" id="topact"><button type="button" id="b-tfind" aria-label="조문 검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" id="b-tinfo" aria-label="원문과 설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.2 14.1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 7.2l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+  <div class="topact" id="topact"><button type="button" id="b-tfind" aria-label="조문 검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" id="b-tinfo" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.2 14.1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 7.2l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
 </div>
 
 <div class="dscrim" id="dscrim"></div>
@@ -893,7 +922,7 @@ html.kb .sheet{bottom:var(--kb)}
   <button class="di" type="button" data-dgo="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>제개정</button>
   <button class="di" type="button" data-dgo="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>기록</button>
   <button class="di" type="button" data-dgo="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>조문 검색</button>
-  <button class="di" type="button" data-dgo="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.2 14.1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 7.2l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>원문과 설정</button>
+  <button class="di" type="button" data-dgo="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.2 14.1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 7.2l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>설정</button>
   <div id="dr-recent" hidden></div>
   <div class="dfoot2"><span>화면 모드</span><div class="tgl" id="dr-theme" role="group" aria-label="화면 모드"><button type="button" data-t="light">라이트</button><button type="button" data-t="dark">다크</button></div></div>
 </nav>
@@ -904,11 +933,11 @@ html.kb .sheet{bottom:var(--kb)}
 <!-- 조문 검색 -->
 <section class="sheet tall" id="sh-find" role="dialog" aria-modal="true" aria-labelledby="sf-t">
   <div class="grab" aria-hidden="true"><i></i></div>
-  <div class="shd"><span></span><h2 id="sf-t">조문 검색</h2><button class="gbtn glass" data-close type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="shd"><button class="hback fback" data-close type="button" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><h2 id="sf-t">조문 검색</h2><button class="gbtn glass" data-close type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <form class="sfield" id="fform" role="search" autocomplete="off">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <button class="sgo" type="submit" aria-label="찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <label for="fq" class="sr">조문 검색어</label>
-    <input id="fq" type="search" enterkeyhint="search" placeholder="의무보유, 세칙 제28조" autocomplete="off" autocorrect="off" spellcheck="false">
+    <input id="fq" type="search" enterkeyhint="search" placeholder="조문 검색" autocomplete="off" autocorrect="off" spellcheck="false">
     <button class="xs" id="fqx" type="button" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" opacity=".35"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
   </form>
   <div class="scope" id="fchips"></div>
@@ -929,33 +958,39 @@ html.kb .sheet{bottom:var(--kb)}
   <div class="shb" id="dbody"></div>
 </section>
 
-<!-- 원문과 설정 -->
+<!-- 설정 -->
 <section class="sheet tall" id="sh-info" role="dialog" aria-modal="true" aria-labelledby="si-t">
   <div class="grab" aria-hidden="true"><i></i></div>
-  <div class="shd"><span></span><h2 id="si-t">상장규정 Q&amp;A</h2><button class="gbtn glass" data-close type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="shd"><span></span><h2 id="si-t">설정</h2><button class="gbtn glass" data-close type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="shb">
-    <div class="grp" style="margin-top:6px"><button class="cell" type="button" id="open-docs"><span class="tx"><span class="t1">수록 원문</span></span><span class="val" id="docs-n"></span><span class="chev-slot"></span></button></div>
-    <div class="grp" style="margin-top:12px"><button class="cell" type="button" id="open-notice"><span class="tx"><span class="t1">제개정 예고, 최근 시행</span><span class="t3" id="notice-at"></span></span><span class="val" id="notice-n"></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.5 5 5-5 5"/></svg></button></div>
-    <h3 class="ghead">규정 위계 · 답변은 위의 규범을 우선합니다</h3>
+    <!-- 자주 쓰는 것부터: 화면 모드, (웹앱) 모델과 노력 수준, 수록 원문, 안내, (웹앱) API 키. 웹앱 항목은 settings.js가 끼워 넣는다 -->
+    <div class="grp" id="set-top" style="margin-top:6px">
+      <div class="cell"><span class="tx t1">화면 모드</span><div class="segc" id="theme-seg" role="group" aria-label="화면 모드"><button type="button" data-t="auto">자동</button><button type="button" data-t="light">라이트</button><button type="button" data-t="dark">다크</button></div></div>
+    </div>
+    <h3 class="ghead" id="set-docs">원문</h3>
     <div class="grp">
+      <button class="cell" type="button" id="open-docs"><span class="tx"><span class="t1">수록 원문</span></span><span class="val" id="docs-n"></span><span class="chev-slot"></span></button>
+      <button class="cell" type="button" id="open-notice"><span class="tx"><span class="t1">제개정 예고, 최근 시행</span><span class="t3" id="notice-at"></span></span><span class="val" id="notice-n"></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.5 5 5-5 5"/></svg></button>
+    </div>
+    <h3 class="ghead">안내</h3>
+    <div class="grp">
+      <details class="fold"><summary class="cell"><span class="tx"><span class="t1">규정 위계</span><span class="t3">답변은 위의 규범을 우선합니다</span></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.5 5 5-5 5"/></svg></summary>
       <div class="cell"><span class="lvn">1</span><span class="tx"><span class="t1">법률·시행령</span><span class="t2">상법·자본시장법·외부감사법·벤처기업법·중소기업기본법·벤처투자법·첨단전략산업법·국가전략기술육성법·전자증권법(시행령 포함, 전문) · 소부장법 · 의료기기법·조세특례제한법·상증세법·근로복지기본법·공정거래법(계열회사, 지주회사 조문), 약사법(임상시험, 품목허가, 특허연계, 경제적 이익 조문) 일부 조문 · 의약품 임상시험 관리기준(총리령 별표 4)</span></span></div>
       <div class="cell"><span class="lvn">2</span><span class="tx"><span class="t1">금융위 규정</span><span class="t2">증권의 발행 및 공시 등에 관한 규정 · 외부감사 및 회계 등에 관한 규정 · 금감원 기업공시서식 작성기준(증권신고서 서식 포함)</span></span></div>
       <div class="cell"><span class="lvn">3</span><span class="tx"><span class="t1">거래소 규정</span><span class="t2">코스닥 상장규정 · 공시규정 · 시장감시규정</span></span></div>
       <div class="cell"><span class="lvn">4</span><span class="tx"><span class="t1">시행세칙</span><span class="t2">상장규정 시행세칙(2026.10.2, 별표 1~15 포함) · 공시규정 시행세칙</span></span></div>
       <div class="cell"><span class="lvn">5</span><span class="tx"><span class="t1">심사지침·실무가이드</span><span class="t2">실질심사지침 · 전문평가지침 · 전문가회의·소속부·글로벌 기업 지침 · 이해와 실무 · 사례집 · 거래소 가이드라인(바이오·AI 질적심사, 기업실사 점검표, 의무보유 추가 설정, 중복상장, IB간담회 안내 — 구속력 없는 운용 기준) · 금융위 중복상장 보도자료 · 법무부 이사 행위규범 가이드라인 · 지배력 판단 요약(앱 작성) · 실사 이슈별 솔루션(실무 정리)</span></span></div>
       <div class="cell"><span class="lvn">6</span><span class="tx"><span class="t1">금투협·협회 기준</span><span class="t2">증권 인수업무 등에 관한 규정 · 대표주관업무 등 모범기준 · 코스닥상장법인 표준정관</span></span></div>
-    </div>
-    <h3 class="ghead">화면</h3>
-    <div class="grp">
-      <div class="cell"><span class="tx t1">모양</span><div class="segc" id="theme-seg"><button type="button" data-t="auto">자동</button><button type="button" data-t="light">라이트</button><button type="button" data-t="dark">다크</button></div></div>
-    </div>
-    <h3 class="ghead">이렇게 답합니다</h3>
-    <div class="grp">
+    
+      </details>
+      <details class="fold"><summary class="cell"><span class="tx"><span class="t1">답변 방식</span><span class="t3">답변 순서, 조문 칩, 사용량</span></span><svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.5 5 5-5 5"/></svg></summary>
       <div class="cell info">Claude가 원문을 직접 검색·열람한 뒤 <b>결론 → 근거 조문 → 적용 시점 → 실무 참고 → 쟁점</b> 순으로 답합니다. 기업실사에서 나온 문제를 물으면 <b>결론 → 솔루션 → 근거 → 예상 질의 → 확인 사항</b> 순으로 답합니다.</div>
       <div class="cell info">답변 속 조문 칩을 누르면 원문이 열립니다. 빨간 ⚠ 칩은 그 답변에서 열람하지 않은 조문, <span class="nv">원문 미확인</span>은 일반 지식으로 보충한 문장입니다.</div>
       <div class="cell info">설치형 웹앱에서는 앱에 없는 법률, 시행령, 시행규칙과 고시 같은 행정규칙을 온라인 공개 법령 저장소(legalize-kr)에서 찾아 읽고 <b>(수록 외 조회)</b>로 표시합니다. 공식 원문이 아니므로 국가법령정보센터에서 확인해 주세요. Claude 앱 안에서는 이 조회가 동작하지 않습니다.</div>
       <div class="cell info">같은 대화에서 이어서 물으면 앞 문답을 참고합니다. 왼쪽 위 뒤로 버튼을 누르면 질문 홈으로 돌아가 새 대화를 시작하고, 지난 대화는 기록에 남습니다.</div>
       <div class="cell info">질문마다 Claude 사용량이 쓰입니다(Claude 앱에서는 계정 사용량, 설치형 웹앱에서는 본인 API 크레딧). 조문 검색은 Claude 없이 동작합니다. 질문 기록과 별표 조문은 기기(또는 앱)별로 따로 저장됩니다.</div>
+    
+      </details>
     </div>
   </div>
 </section>
@@ -1310,15 +1345,14 @@ $("menu").addEventListener("click", e => { const b = e.target.closest("[data-m]"
 
 /* ---------- 휴대폰: 하단 탭 바, 오른쪽 위 조문 검색과 설정 ---------- */
 $("tabbar").addEventListener("click", e => { const b = e.target.closest("[data-tb]"); if (b) setTab(b.dataset.tb); });
-$("b-tfind").onclick = e => openFind({}, e.currentTarget);
+$("b-tfind").onclick = e => openFind({ focus:true }, e.currentTarget);
 $("b-tinfo").onclick = e => openSheet("sh-info", e.currentTarget);
 $$(".view").forEach(v => v.addEventListener("scroll", () => v.classList.toggle("sc", v.scrollTop > 8), { passive:true }));
 
 /* ---------- 테마 ---------- */
 function applyTheme(t){ const r = document.documentElement; if (t === "light" || t === "dark") r.setAttribute("data-theme", t); else r.removeAttribute("data-theme");
-  store.set("kqa-theme", t === "auto" ? null : t); $$("#theme-seg button, #vh-theme button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === (t || "auto"))); const eff = (t === "light" || t === "dark") ? t : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); $$("#dr-theme button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === eff)); }
+  store.set("kqa-theme", t === "auto" ? null : t); $$("#theme-seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === (t || "auto"))); const eff = (t === "light" || t === "dark") ? t : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); $$("#dr-theme button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === eff)); }
 $("theme-seg").addEventListener("click", e => { const b = e.target.closest("button[data-t]"); if (b) applyTheme(b.dataset.t); });
-$("vh-theme").addEventListener("click", e => { const b = e.target.closest("button[data-t]"); if (b) applyTheme(b.dataset.t); });
 applyTheme(store.get("kqa-theme", null) || "auto");
 
 
@@ -1367,7 +1401,9 @@ $("fchips").addEventListener("click", e => { const b = e.target.closest("button"
 function openFind(opt = {}, opener){
   if (opt.q !== undefined){ fs.q = opt.q; $("fq").value = opt.q; $("fqx").hidden = !opt.q; }
   if (opt.doc !== undefined){ fs.doc = opt.doc; fs.kind = "all"; }
-  fs.page = 1; renderChips(); renderFind(true); openSheet("sh-find", opener, MQ.matches ? null : "#fq");
+  fs.page = 1; renderChips(); renderFind(true); openSheet("sh-find", opener, MQ.matches && !opt.focus ? null : "#fq");
+  if (opt.focus) $("fq").focus({ preventScroll:true });
+  const on = $("fchips").querySelector('[aria-pressed="true"]'); if (on) $("fchips").scrollLeft = on.offsetLeft - 16;
 }
 $("b-find").onclick = e => openFind({}, e.currentTarget);
 $("fform").addEventListener("submit", e => { e.preventDefault(); fs.q = $("fq").value.trim(); fs.page = 1; $("fq").blur(); renderFind(true); });
@@ -1378,17 +1414,18 @@ function cellHTML(c, q){ const d = DOCMAP[c.d] || {};
 function renderFind(top){
   const B = $("fbody"); const q = fs.q;
   if (!ready){ B.innerHTML = `<div class="empty"><span class="spin"></span>원문 색인을 만드는 중입니다…</div>`; return; }
-  let items, label, more = false;
+  let items, label, more = false, hint = "";
   const fd = fs.doc ? fs.doc.split(",") : null;
   if (q){ items = search(q, { docs: fd, kind: fs.kind, k: 40 }); label = `관련도 순 ${items.length}건`; }
   else if (fd || fs.kind !== "all"){ let all = CH.filter(c => (!fd || fd.includes(c.d)) && (fs.kind === "all" || c.k === fs.kind));
     if (fd && fd.length > 1) all = all.map((c, i) => [c, i]).sort((x, y) => artOrd(x[0]) - artOrd(y[0]) || x[1] - y[1]).map(x => x[0]);
     items = all.slice(0, fs.page * 50); more = all.length > items.length; label = `${fd ? esc(docGroupName(fd)) : "전체"} · ${all.length}개 중 ${items.length}개`; }
-  else { items = QUICK.map(([d,a]) => CH.find(c => c.d === d && c.k === "art" && c.a.startsWith(a + "("))).filter(Boolean); label = "자주 찾는 조문"; }
-  B.innerHTML = items.length ? `<h3 class="ghead">${label}</h3><div class="grp">${items.map(c => cellHTML(c, q)).join("")}</div>${more ? '<div class="more"><button type="button" id="fmore">더 보기</button></div>' : ""}`
+  else { items = QUICK.map(([d,a]) => CH.find(c => c.d === d && c.k === "art" && c.a.startsWith(a + "("))).filter(Boolean); label = "자주 찾는 조문"; hint = `<p class="gfoot">"의무보유" 같은 낱말이나 "세칙 제28조" 같은 조문 번호로 찾습니다.</p>`; }
+  B.innerHTML = items.length ? `${hint}<h3 class="ghead">${label}</h3><div class="grp">${items.map(c => cellHTML(c, q)).join("")}</div>${more ? '<div class="more"><button type="button" id="fmore">더 보기</button></div>' : ""}`
     : `<div class="empty"><span>일치하는 조문이 없습니다.<br>다른 표현으로 찾아보세요 (예: 보호예수 → 의무보유).</span>${sampleFn ? `<button class="capb" type="button" id="fask">Claude에게 묻기</button>` : ""}</div>`;
   if (top) B.scrollTop = 0;
 }
+$("fbody").addEventListener("scroll", () => $("sh-find").classList.toggle("sc", $("fbody").scrollTop > 8), { passive:true });
 $("fbody").addEventListener("click", e => {
   if (e.target.closest("#fmore")){ fs.page++; renderFind(false); return; }
   if (e.target.closest("#fask")){ const q = fs.q; closeAll(); setComposer(q); return; }
@@ -1402,7 +1439,7 @@ function docUnit(d){ const cs = CH.filter(c => c.d === d.id && c.k !== "body");
   if (d.id === "GD") return `${cs.length}개 구간`; if (d.id === "CS") return `사례 ${cs.length}`;
   const strip = c => c.a.replace(/\s*\(\d+\/\d+\)$/, ""); const na = new Set(cs.filter(c => c.k === "art").map(strip)).size, nb = new Set(cs.filter(c => c.k === "annex" && /^별표 \d/.test(c.a)).map(strip)).size;
   return [na ? `조문 ${na}` : "", nb ? `별표 ${nb}` : ""].filter(Boolean).join(" · ") || `${cs.length}개 구간`; }
-function renderDocs(){ $("dbody").innerHTML = docsHTML(); $("docs-n").textContent = $("vh-docs-n").textContent = `${DOCS.length - MERGED.size}종`; const sl = document.querySelector("#open-docs .chev-slot"); if (sl) sl.outerHTML = IC.chev; if (tab === "browse") renderBrowse(); }
+function renderDocs(){ $("dbody").innerHTML = docsHTML(); $("docs-n").textContent = `${DOCS.length - MERGED.size}종`; const sl = document.querySelector("#open-docs .chev-slot"); if (sl) sl.outerHTML = IC.chev; if (tab === "browse") renderBrowse(); }
 function docsHTML(){
   const lv = [...LVORD, ...new Set(DOCS.map(d => d.level).filter(l => !LVORD.includes(l)))];
   return `<p class="gfoot" style="margin-top:4px">앱이 답변 근거로 쓰는 원문 ${DOCS.length - MERGED.size}종입니다. 누르면 그 원문의 조문을 차례대로 볼 수 있습니다.${dlFn ? " 오른쪽 화살표는 마크다운(md) 파일로 내려받기입니다." : ""}</p>` + (dlFn ? `<div class="grp"><button class="cell" type="button" data-dl="*"><span class="tx"><span class="t1" style="font-weight:600">전체 내려받기</span><span class="t3">md ${DOCS.length - MERGED.size}개 묶음(zip) · 표 포함</span></span><span class="dl" style="margin:0 -6px 0 0" aria-hidden="true">${IC.dl}</span></button></div>` : "") + lv.filter(l => DOCS.some(d => d.level === l)).map(l => `<h3 class="ghead">${esc(l)}</h3><div class="grp">${DOCS.filter(d => d.level === l && !MERGED.has(d.id)).map(d => { const ids = MERGE[d.id] || [d.id]; const unit = ids.length > 1 ? `조문 ${ids.map(id => +docUnit(DOCMAP[id]).replace(/\D/g, "")).reduce((a, b) => a + b, 0)}` : docUnit(d);
@@ -1824,8 +1861,8 @@ function sectionize(html, seen = new Set(), expanded = false){
 function cleanTool(t){ const i = String(t).lastIndexOf("**결론**"); return (i > 0 ? t.slice(i) : String(t)).trim(); }
 function liveText(t){ const s = String(t || ""); const i = s.lastIndexOf("**결론**"); return i >= 0 ? s.slice(i).trim() : ""; }
 const ERRCOPY = {
-  no_key:"Claude API 키가 없습니다. 원문과 설정(휴대폰은 오른쪽 위 톱니 버튼, PC는 왼쪽 메뉴)에서 키를 입력해 주세요. 조문 검색은 키 없이 쓸 수 있습니다.",
-  bad_key:"API 키가 거부되었습니다. 원문과 설정(휴대폰은 오른쪽 위 톱니 버튼, PC는 왼쪽 메뉴)에서 키를 확인해 주세요.",
+  no_key:"Claude API 키가 없습니다. 설정(휴대폰은 오른쪽 위 톱니 버튼, PC는 왼쪽 메뉴)에서 키를 입력해 주세요. 조문 검색은 키 없이 쓸 수 있습니다.",
+  bad_key:"API 키가 거부되었습니다. 설정(휴대폰은 오른쪽 위 톱니 버튼, PC는 왼쪽 메뉴)에서 키를 확인해 주세요.",
   no_credit:"Anthropic API 크레딧 잔액이 부족합니다. Claude Console(platform.claude.com)에서 충전한 뒤 다시 질문해 주세요.",
   overloaded:"Claude 서버가 혼잡합니다. 잠시 뒤 다시 질문해 주세요.",
   network:"네트워크 연결을 확인해 주세요. 조문 검색은 오프라인에서도 쓸 수 있습니다.",
@@ -2263,7 +2300,7 @@ function syncComposer(){
   note.hidden = !!sampleFn || samplePending; if (!note.hidden) note.innerHTML = `Claude를 쓸 수 없는 화면입니다. <button type="button" id="cn-find">조문 검색</button>은 쓸 수 있습니다.`;
   syncSend();
 }
-$("cnote").addEventListener("click", e => { if (e.target.closest("#cn-find")) openFind({}, e.target); });
+$("cnote").addEventListener("click", e => { if (e.target.closest("#cn-find")) openFind({ focus:true }, e.target); });
 $("cform").addEventListener("submit", e => { e.preventDefault();
   if (busy && curConv && curConv === liveConv){ ctl && ctl.abort(); return; }
   const q = cq.value.trim(); if (!q) return;
@@ -2407,8 +2444,6 @@ function renderHist(){
   $("hbody").innerHTML = h; $("vh-body").innerHTML = h;
 }
 
-$("vh-docs").addEventListener("click", e => openSheet("sh-docs", e.currentTarget));
-$("vh-info").addEventListener("click", e => openSheet("sh-info", e.currentTarget));
 const histClick = e => {
   const d = e.target.closest("[data-del]"); if (d){ const i = convs.findIndex(c => c.id === d.dataset.del); if (i < 0) return; const [rm] = convs.splice(i, 1); if (curConv === rm){ curConv = null; renderThread(); } saveConvs(); renderHist(); toast("대화를 지웠습니다", { label:"되돌리기", fn:() => { convs.splice(i, 0, rm); saveConvs(); renderHist(); } }); return; }
   const cv = e.target.closest("[data-conv]"); if (cv){ const c = convs.find(x => x.id === cv.dataset.conv); if (c){ closeAll(); if (tab !== "ask") setTab("ask"); curConv = c; renderThread(c.turns.length > 1 ? "last" : null); } return; }
@@ -2542,7 +2577,7 @@ function renderBrowse(){
   h += `<h3 class="ghead" style="margin-top:28px;font-weight:600;color:var(--ink);font-size:20px;margin-left:4px">수록 원문</h3>` + docsHTML();
   B.innerHTML = h;
 }
-$("vb-find").onclick = e => openFind({}, e.currentTarget);
+$("vb-find").onclick = e => openFind({ focus:true }, e.currentTarget);
 $("vb-body").addEventListener("click", e => { if (docsClick(e)) return; const b = e.target.closest("[data-id]"); if (b) openArticle(b.dataset.id, b); });
 function refChip(d, a){ const c = CH.find(x => x.d === d && x.k === "art" && x.a.startsWith(a + "(")) || CH.find(x => x.d === d && x.a.startsWith(a + "(")); if (!c) return "";
   return `<button class="cite" type="button" data-id="${c.id}"><span>${esc(docName(d).replace(/^코스닥\s+/, ""))} ${esc(a)}</span></button>`; }
