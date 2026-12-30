@@ -780,13 +780,16 @@ html.kb .sheet{bottom:var(--kb)}
   #vb-find svg{width:23px;height:23px}
   /* 하단 탭 바, 입력줄, 위쪽 버튼의 크기와 색은 듀엣 앱 화면을 재서 맞췄다 (2026.12.31) */
   .tabbar{display:block;position:absolute;z-index:7;left:0;right:0;bottom:0;padding:12px 16px max(10px,env(safe-area-inset-bottom,0px));pointer-events:none}
-  .tbin{display:flex;height:60px;padding:4px 3px;border:1px solid var(--navl);border-radius:30px;background:var(--nav);box-shadow:var(--lift);pointer-events:auto}
-  .tbin button{flex:1 1 0;min-width:0;display:grid;place-items:center;border:1px solid transparent;border-radius:25px;color:var(--navi)}
+  .tbin{position:relative;display:flex;height:60px;padding:4px 3px;border:1px solid var(--navl);border-radius:30px;background:var(--nav);box-shadow:var(--lift);pointer-events:auto}
+  /* 고른 칸 표시는 하나만 두고 옆 칸으로 미끄러진다. 칸 번호 --i는 renderDrawer가 넣는다 */
+  .tbin::before{content:"";box-sizing:border-box;position:absolute;left:3px;top:4px;bottom:4px;width:calc((100% - 6px) / 4);border:1px solid var(--navonl);border-radius:25px;background:var(--navon);transform:translateX(calc(var(--i,0) * 100%));transition:transform .15s ease-out}
+  .tbin button{position:relative;flex:1 1 0;min-width:0;display:grid;place-items:center;border-radius:25px;color:var(--navi);transition:color .15s ease-out}
   .tbin svg{grid-area:1/1;width:24px;height:24px;stroke-width:1.7}
-  .tbin .f{visibility:hidden}
-  .tbin button[aria-current="page"]{background:var(--navon);border-color:var(--navonl);color:var(--fg)}
-  .tbin button[aria-current="page"] .f{visibility:visible}
-  .tbin button[aria-current="page"] .o{visibility:hidden}
+  .tbin .o,.tbin .f{transition:opacity .15s ease-out}
+  .tbin .f{opacity:0}
+  .tbin button[aria-current="page"]{color:var(--fg)}
+  .tbin button[aria-current="page"] .f{opacity:1}
+  .tbin button[aria-current="page"] .o{opacity:0}
   .tbin button:active,.topact button:active{opacity:.7}
   html.kb .tabbar,html.kbup .tabbar,.app[data-tab="ask"]:has(>.thread:not(.empty)) .tabbar{display:none}
   html:not(.kb):not(.kbup) .app:has(>.thread.empty) .composer{padding-bottom:0}
@@ -2700,7 +2703,7 @@ $("open-notice").addEventListener("click", () => { closeAll(); setTab("notice");
 /* ---------- 왼쪽 메뉴 ---------- */
 function renderDrawer(){
   $$("#drawer [data-dgo]").forEach(b => { const g = b.dataset.dgo; b.setAttribute("aria-current", (g === tab) ? "page" : "false"); });
-  $$("#tabbar [data-tb]").forEach(b => { if (b.dataset.tb === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  $$("#tabbar [data-tb]").forEach((b, i) => { if (b.dataset.tb === tab){ b.setAttribute("aria-current", "page"); b.parentNode.style.setProperty("--i", i); } else b.removeAttribute("aria-current"); });
   const rec = [...convs].reverse().filter(c => c.turns.length).slice(0, 6), R = $("dr-recent");
   R.hidden = !rec.length;
   R.innerHTML = rec.length ? `<h3 class="dh">최근 질문</h3>` + rec.map(c => `<button class="dr" type="button" data-dconv="${c.id}">${esc(c.turns[0].q)}</button>`).join("") : "";
