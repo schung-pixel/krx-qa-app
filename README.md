@@ -10,6 +10,7 @@ Claude 아티팩트 "상장규정 Q&A"를 서버 없는 PWA로 옮긴 것입니�
 - 설치형 웹앱은 조각 파일을 별도 캐시(kqa-corpus)에 두므로 앱 버전(sw.js의 VER)을 올려도 원문을 다시 받지 않습니다.
 - 법령과 금융위 고시 등은 `tools/mirror_import.py`로 국가법령정보 원문의 공개 미러(legalize-kr, admrule-kr) Markdown을 조각 형식으로 바꿔 교체할 수 있습니다. 내용이 같은 조문은 기존 조각 ID를 유지하고, 바뀐 조문의 예전 조각은 legacy로 옮겨 과거 답변의 칩이 계속 열리게 합니다.
 - 수록 외 조회의 행정규칙 목록 `lawx_adm.json`은 `tools/build_adm_index.py`로 admrule-kr 파일 목록에서 만듭니다(금융위, 금감원, 공정위, 중기부, 산업부, 과기정통부, 식약처, 보건복지부, 재경부, 국세청, 고용노동부, 지식재산처, 개인정보위, 법무부의 고시, 예규, 훈령, 세칙).
+- 수록 외 조회의 법령 파일 교정표 `lawx_law.json`은 `tools/build_law_index.py`로 만듭니다. 이름이 같은 폐지된 옛 법이 `법률.md`를 차지한 경우(근로기준법, 증권거래세법 등)에 현행 파일을 고르고, 모법이 없는 총리령과 부령의 파일 이름을 찾는 데 씁니다.
 
 ## 바뀐 점
 - AI 답변: 본인 Anthropic API 키로 브라우저에서 `api.anthropic.com`을 직접 호출합니다(`api.js`). 키는 기기의 localStorage에만 저장됩니다.
