@@ -137,6 +137,7 @@ class Index:
             if d == "DD" and not f["dq"]: sc[i] *= .4
             if d in ("YQ","YQS"): sc[i] *= 1 if f["kospi"] else .3
             elif d in ("KT","KTS"): sc[i] *= 1 if f["trade"] else .6
+            elif d == "MS": sc[i] *= 1 if f["mon"] else .5
             elif d in ("NSTQ","NSTF","NSTN"): sc[i] *= 1 if f["nstq"] else .25
             elif d in ("CM","CME","CO"):
                 m = re.match(r"제(\d+)조", c["a"]); n = int(m[1]) if m else 0
@@ -153,7 +154,7 @@ class Index:
             elif d == "KOD" and not f["kb"]: sc[i] *= .4
         m = re.search(r"별표\s*(\d+)", q)
         if m:
-            p = "SME" if re.search("중소기업|시행령", q) else "KQA"
+            p = "SME" if re.search("중소기업|시행령", q) else "EV" if re.search(r"전문평가|운영지침|기술사업계획서|표준\s*목차|평가등급", q) else "KQA"
             for i, c in enumerate(ch):
                 if c["a"].startswith("별표 %s(" % m[1]): sc[i] += 40 if c["d"] == p else 20
         tw = [w for w in map(sq, re.split(r"[\s,·/()「」?]+", q)) if len(w) >= 2 and not re.match(r"제\d", w)]
