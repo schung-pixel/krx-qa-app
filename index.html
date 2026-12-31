@@ -163,7 +163,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .hello .nlink svg{width:12px;height:12px}
 
 /* 입력줄 */
-.composer{position:absolute;z-index:6;left:0;right:0;bottom:var(--tb,0px);padding-bottom:20px;transform:translateY(calc(var(--kbs,0px) * -1));transition:transform .28s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.composer{position:absolute;z-index:6;left:0;right:0;bottom:var(--tb,0px);padding-bottom:20px;transform:translateY(calc(var(--kbs,0px) * -1))}
 html.kb .composer{padding-bottom:20px}
 .composer .col{display:flex;gap:8px;padding-block:6px 0}
 .cfield{flex:1;min-width:0;display:flex;align-items:flex-end;gap:6px;padding:0 4px 0 16px;min-height:44px}
@@ -1031,7 +1031,7 @@ function fitViewport(){
   const v = window.visualViewport; const h = v ? v.height : innerHeight; const t = v ? v.offsetTop : 0;
   const r = document.documentElement; r.style.setProperty("--vvh", h + "px"); r.style.setProperty("--vvt", t + "px");
   const kb = Math.max(0, innerHeight - h - t); r.style.setProperty("--kb", kb + "px"); r.classList.toggle("kb", kb > 80);
-  /* 앱 기둥은 키보드와 무관한 전체 높이로 고정하고, 입력줄만 키보드 높이만큼 부드럽게 올린다 */
+  /* 앱 기둥은 키보드와 무관한 전체 높이로 고정하고, 입력줄만 키보드 높이만큼 바로 올린다(움직임 효과 없음) */
   const foc = !!document.activeElement && /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName);
   if (innerWidth !== fullW || !fullH || !foc || innerHeight >= fullH){ fullW = innerWidth; fullH = innerHeight; }
   r.style.setProperty("--fullh", fullH + "px"); r.style.setProperty("--kbs", Math.max(0, Math.round(fullH - h)) + "px");
