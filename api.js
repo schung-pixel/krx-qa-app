@@ -104,7 +104,7 @@
   }
   const textOf = blocks => blocks.filter(b => b && b.type === "text").map(b => b.text || "").join("");
 
-  /* 아티팩트 sample 계약: sample(messages, { signal, tools, modelTier, onText }) → { text, truncated }
+  /* 아티팩트 sample 계약: sample(messages, { signal, tools, modelTier, minEffort, onText }) → { text, truncated }
    * 실패 시 e.code(앱의 ERRCOPY 키)와 e.text(그때까지의 글)를 단 오류를 던진다. */
   async function sample(messages, opts){
     opts = opts || {};
@@ -117,9 +117,11 @@
     if (msgs.length > 1 && msgs[0].role === "user" && msgs[1].role === "user") system = msgs.shift().content;
     const apiTools = tools.map(t => ({ name:t.name, description:t.description, input_schema:t.inputSchema || { type:"object", properties:{} } }));
     const byName = Object.fromEntries(tools.map(t => [t.name, t]));
+    // 정밀 검토처럼 꼼꼼해야 하는 요청은 설정이 낮아도 minEffort 이상으로 보낸다
+    const lv = EFFORTS.map(x => x[0]), effort = lv[Math.max(lv.indexOf(getEffort()), lv.indexOf(opts.minEffort || "low"))];
     let all = "";
     for (let round = 0; round < MAX_ROUNDS; round++){
-      const body = { model, max_tokens:32000, stream:true, messages:msgs, cache_control:{ type:"ephemeral" }, output_config:{ effort:getEffort() } };
+      const body = { model, max_tokens:32000, stream:true, messages:msgs, cache_control:{ type:"ephemeral" }, output_config:{ effort } };
       if (system) body.system = system;
       if (apiTools.length) body.tools = apiTools;
       if (mi && mi.fallback) body.fallbacks = "default";
