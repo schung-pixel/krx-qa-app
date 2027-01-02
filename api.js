@@ -6,12 +6,13 @@
 (function(){
   "use strict";
   const API_URL = "https://api.anthropic.com/v1/messages";
-  const K_KEY = "kqa-api-key", K_MODEL = "kqa-model", K_EFFORT = "kqa-effort";
+  const MODELS_URL = "https://api.anthropic.com/v1/models?limit=1000";
+  const K_KEY = "kqa-api-key", K_MODEL = "kqa-model", K_EFFORT = "kqa-effort", K_LATEST = "kqa-latest", K_BAD = "kqa-model-bad";
+  // 고르는 것은 계열(Opus, Sonnet)이고, 실제 모델은 모델 목록 API에서 찾은 그 계열의 최신 모델이다.
+  // 여기 적은 id는 목록을 아직 못 받았거나 새 모델이 요청을 거절할 때 쓰는, 이 앱에서 쓰기로 정해 둔 모델이다.
   const MODELS = [
-    { id:"claude-opus-5-5",   name:"Claude Opus 5.5",   note:"기본", fallback:true },
-    { id:"claude-sonnet-5-5", name:"Claude Sonnet 5.5", note:"빠름·저렴", fallback:true },
-    { id:"claude-fable-5-2",  name:"Claude Fable 5.2",  note:"최상위", fallback:true },
-    { id:"claude-haiku-5-5",  name:"Claude Haiku 5.5",  note:"가장 저렴", fallback:false }
+    { line:"opus",   id:"claude-opus-5-6",   name:"Claude Opus 5.6",   note:"기본" },
+    { line:"sonnet", id:"claude-sonnet-5-6", name:"Claude Sonnet 5.6", note:"빠르고 저렴" }
   ];
   const EFFORTS = [["low","낮음"],["medium","보통"],["high","높음"]];
   const MAX_ROUNDS = 14;
@@ -21,22 +22,49 @@
     set(k, v){ try{ if (v == null || v === "") localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} }
   };
   const getKey = () => (ls.get(K_KEY, "") || "").trim();
-  const getModel = () => { const m = ls.get(K_MODEL, ""); return MODELS.some(x => x.id === m) ? m : MODELS[0].id; };
+  const getJSON = k => { try{ return JSON.parse(ls.get(k, "")) || {}; }catch(e){ return {}; } };
+  const DAY = 864e5;
+  // 예전 버전은 모델 id("claude-sonnet-5-5")를 저장했으므로 이름 안의 계열로도 찾는다. 목록에서 뺀 계열은 기본값으로 간다.
+  const getLine = () => { const v = ls.get(K_MODEL, ""); return (MODELS.find(x => v.split("-").includes(x.line)) || MODELS[0]).line; };
+  /* 계열의 현재 모델 { id, name }. 요청을 거절한 새 모델은 7일 동안 건너뛴다 */
+  function current(line){
+    const base = MODELS.find(x => x.line === line), got = (getJSON(K_LATEST).models || {})[line], bad = getJSON(K_BAD);
+    return got && got.id && !(bad.id === got.id && Date.now() - bad.t < 7 * DAY) ? got : base;
+  }
+  const getModel = () => current(getLine()).id;
   const getEffort = () => { const e = ls.get(K_EFFORT, ""); return EFFORTS.some(x => x[0] === e) ? e : "medium"; };
-  const modelInfo = id => MODELS.find(x => x.id === id);
 
   function err(code, text, detail){ const e = new Error(detail || code); e.code = code; if (text) e.text = text; if (detail) e.detail = detail; return e; }
 
-  function headers(model, key){
-    const h = {
+  function headers(key){
+    return {
       "content-type":"application/json",
       "x-api-key": key || getKey(),
       "anthropic-version":"2023-06-01",
-      "anthropic-dangerous-direct-browser-access":"true"
+      "anthropic-dangerous-direct-browser-access":"true",
+      "anthropic-beta":"server-side-fallback-2026-07-01"
     };
-    const m = modelInfo(model);
-    if (m && m.fallback) h["anthropic-beta"] = "server-side-fallback-2026-07-01";
-    return h;
+  }
+
+  /* 계열마다 가장 최근에 나온 정식 모델을 찾아 저장한다. 하루에 한 번만 묻고, 실패하면 쓰던 모델을 그대로 쓴다. */
+  let checking = null;
+  function checkLatest(force, key){
+    if (!(key || getKey()) || (!force && Math.abs(Date.now() - (getJSON(K_LATEST).t || 0)) < DAY)) return Promise.resolve();
+    return checking || (checking = (async () => {
+      try{
+        const res = await fetch(MODELS_URL, { headers: headers(key) }); if (!res.ok) return;
+        const list = (await res.json()).data || [], models = {};
+        for (const { line } of MODELS){
+          // 번호만 붙은 이름만 받는다(preview, fast 같은 변형은 제외)
+          const re = new RegExp(`^claude(-\\d+)*-${line}(-\\d+)*$`);
+          const m = list.filter(x => re.test(x.id) && (!x.lifecycle || x.lifecycle === "active"))
+            .sort((a, b) => (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0))[0];
+          if (m) models[line] = { id:m.id, name:m.display_name || m.id };
+        }
+        ls.set(K_LATEST, JSON.stringify({ t:Date.now(), models }));
+        window.dispatchEvent(new Event("kqa-models"));
+      }catch(e){} finally{ checking = null; }
+    })());
   }
 
   async function httpError(res){
@@ -47,13 +75,13 @@
     if (s === 529 || s === 503) return err("overloaded", "", msg);
     if (s === 400 && /credit balance/i.test(msg)) return err("no_credit", "", msg);
     if (s === 400 && /(too long|context window|prompt is too)/i.test(msg)) return err("prompt_too_large", "", msg);
-    return err("upstream_error", "", `HTTP ${s} ${msg}`);
+    return Object.assign(err("upstream_error", "", `HTTP ${s} ${msg}`), { status:s });
   }
 
   /* 한 번의 스트리밍 요청. SSE를 읽어 content 블록을 조립하고, 글이 늘 때마다 onBlocks(blocks)를 부른다. */
   async function streamOnce(body, signal, onBlocks){
     let res;
-    try{ res = await fetch(API_URL, { method:"POST", headers: headers(body.model), body: JSON.stringify(body), signal }); }
+    try{ res = await fetch(API_URL, { method:"POST", headers: headers(), body: JSON.stringify(body), signal }); }
     catch(e){ if (signal && signal.aborted) throw err("cancelled"); throw err("network", "", String(e && e.message || e)); }
     if (!res.ok) throw await httpError(res);
     const reader = res.body.getReader(); const dec = new TextDecoder();
@@ -110,7 +138,8 @@
     opts = opts || {};
     if (!getKey()) throw err("no_key");
     const signal = opts.signal, tools = opts.tools || [], onText = opts.onText || (() => {});
-    const model = getModel(), mi = modelInfo(model);
+    checkLatest(); // 기다리지 않는다. 새 모델은 다음 질문부터 쓴다
+    const line = getLine(), base = MODELS.find(x => x.line === line).id; let model = getModel();
     const msgs = messages.map(m => ({ role:m.role, content:m.content }));
     // 앱은 규정 지침을 첫 user 메시지로 보낸다. API에서는 system으로 옮긴다.
     let system;
@@ -121,13 +150,21 @@
     const lv = EFFORTS.map(x => x[0]), effort = lv[Math.max(lv.indexOf(getEffort()), lv.indexOf(opts.minEffort || "low"))];
     let all = "";
     for (let round = 0; round < MAX_ROUNDS; round++){
-      const body = { model, max_tokens:32000, stream:true, messages:msgs, cache_control:{ type:"ephemeral" }, output_config:{ effort } };
+      const body = { model, max_tokens:32000, stream:true, messages:msgs, cache_control:{ type:"ephemeral" }, output_config:{ effort }, fallbacks:"default" };
       if (system) body.system = system;
       if (apiTools.length) body.tools = apiTools;
-      if (mi && mi.fallback) body.fallbacks = "default";
       const prefix = all ? all + "\n\n" : "";
+      const send = () => streamOnce(body, signal, blocks => onText({ text: prefix + textOf(blocks) }));
       let out;
-      try{ out = await streamOnce(body, signal, blocks => onText({ text: prefix + textOf(blocks) })); }
+      try{
+        try{ out = await send(); }
+        catch(e){
+          // 자동으로 고른 새 모델이 이 앱의 요청 형식을 받지 않거나 쓸 수 없으면 정해 둔 모델로 다시 보낸다
+          if (round || model === base || (e.status !== 400 && e.status !== 404)) throw e;
+          const bad = model; body.model = model = base; out = await send();
+          ls.set(K_BAD, JSON.stringify({ id:bad, t:Date.now() })); window.dispatchEvent(new Event("kqa-models"));
+        }
+      }
       catch(e){ if (!e.text) e.text = all; throw e; }
       const cur = textOf(out.content);
       if (cur) all = prefix + cur;
@@ -155,10 +192,11 @@
     return { text: all, truncated: true };
   }
 
-  /* 키 확인: 아주 짧은 요청 하나 */
-  async function testKey(key, model){
-    const res = await fetch(API_URL, { method:"POST", headers: headers("claude-haiku-5-5", key),
-      body: JSON.stringify({ model:"claude-haiku-5-5", max_tokens:16, messages:[{ role:"user", content:"ping" }] }) });
+  /* 키 확인: 아주 짧은 요청 하나(크레딧 잔액까지 확인된다). 최신 모델도 함께 찾아 둔다 */
+  async function testKey(key){
+    await checkLatest(true, key);
+    const res = await fetch(API_URL, { method:"POST", headers: headers(key),
+      body: JSON.stringify({ model:current("sonnet").id, max_tokens:16, messages:[{ role:"user", content:"ping" }] }) });
     if (!res.ok) throw await httpError(res);
     return true;
   }
@@ -185,5 +223,9 @@
   // 그 밖(GitHub Pages 웹앱)에서는 이 파일의 API 키 경로를 쓴다.
   const isArtifact = () => !!(window.claude && typeof window.claude.use === "function");
   window.KQA_RT = () => isArtifact() ? window.claude : shim;
-  window.KQA_API = { MODELS, EFFORTS, getKey, getModel, getEffort, ls, K_KEY, K_MODEL, K_EFFORT, testKey, isArtifact };
+  window.KQA_API = { MODELS, EFFORTS, getKey, getLine, current, getEffort, ls, K_KEY, K_MODEL, K_EFFORT, testKey, isArtifact };
+  if (!isArtifact()){
+    checkLatest();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) checkLatest(); }); // 켜 둔 채 쓰는 설치형 앱
+  }
 })();

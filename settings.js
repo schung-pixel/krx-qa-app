@@ -20,6 +20,7 @@
   .apiset .rows{width:calc(100% + 16px);margin:-4px -8px}
   .apiset .rows button{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:8px 12px;border-radius:16px;font-size:15px;text-align:left}
   .apiset .rows button span{margin-left:auto;font-size:13px;font-weight:400;color:var(--sub)}
+  .apiset .rows button b{font-weight:inherit}
   .apiset .rows button[aria-checked="true"]{background:var(--sel);font-weight:700}
   .apiset .segc{width:100%;margin:0}
   .apiset .ghead{margin-top:20px!important}
@@ -36,8 +37,8 @@
     <h3 class="ghead">답변</h3>
     <div class="grp">
       <div class="cell">
-        <span class="lab2">모델</span>
-        <div class="rows" id="api-model" role="radiogroup" aria-label="모델">${A.MODELS.map(m => `<button type="button" role="radio" data-v="${m.id}">${esc(m.name)}<span>${esc(m.note.replace("·", ", "))}</span></button>`).join("")}</div>
+        <span class="lab2">새 버전이 나오면 자동으로 최신 모델을 씁니다</span>
+        <div class="rows" id="api-model" role="radiogroup" aria-label="모델">${A.MODELS.map(m => `<button type="button" role="radio" data-v="${m.line}"><b></b><span>${esc(m.note)}</span></button>`).join("")}</div>
       </div>
       <div class="cell">
         <span class="lab2">노력 수준은 높을수록 꼼꼼하지만 느리고 크레딧을 더 씁니다</span>
@@ -63,7 +64,9 @@
     box.addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b){ A.ls.set(key, b.dataset.v); draw(); } }); draw(); };
   const toKey = () => { shb.scrollTop += keyBox.getBoundingClientRect().top - shb.getBoundingClientRect().top; };
   $("api-need").onclick = () => { toKey(); $("api-key").focus({ preventScroll:true }); };
-  pick("api-model", "aria-checked", A.getModel, A.K_MODEL);
+  pick("api-model", "aria-checked", A.getLine, A.K_MODEL);
+  const names = () => $("api-model").querySelectorAll("[data-v]").forEach(b => { b.querySelector("b").textContent = A.current(b.dataset.v).name; });
+  addEventListener("kqa-models", names); names();
   pick("api-effort", "aria-pressed", A.getEffort, A.K_EFFORT);
   $("api-save").onclick = () => { const v = $("api-key").value.trim(); if (!v){ st("키를 입력해 주세요.", "bad"); return; } A.ls.set(A.K_KEY, v); refresh(); st("저장했습니다. 연결 확인을 눌러 보세요.", "ok"); };
   $("api-del").onclick = () => { A.ls.set(A.K_KEY, ""); refresh(); };
