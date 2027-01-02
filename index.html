@@ -1602,6 +1602,14 @@ ${LAWX_ON() ? `
 - 수록 외 조회를 쓴 답변은 **근거**의 마지막 항목으로 "수록 외 조회 법령은 공개 저장소 기준(공포 또는 발령 ○, 시행 ○)이며 국가법령정보센터에서 현행 조문 확인이 필요합니다."를 넣는다. 도구가 시행일이 아직 오지 않았다고 알리면 그 사실도 쓴다.
 - 앱에 수록된 조문은 수록 원문을 근거로 쓴다. 조회 결과의 공포일이 앱 기준일보다 늦으면 "앱 수록본 이후 개정 가능성이 있습니다"라고만 알린다.
 - 조회에 실패하면 다시 시도하지 않고 해당 부분을 "(원문 미확인)"으로 쓴다.
+` : ""}${REV_ON() ? `
+[개정 확인] 답의 핵심 근거가 거래소 규정(KQ, KQS, KQA, KD, KDS, KT, KTS, MS, EV, YQ, YQS 등)이면 답을 쓰기 전에 check_revision을 rule별로 한 번 호출해 앱 원문 이후의 개정과 진행 중인 예고를 확인한다. 다른 도구와 같은 라운드에 함께 호출해도 되고, 이때는 도구 라운드를 한 번 더 써도 된다.
+- 도구 결과에 revision 안내가 붙어 있으면 반드시 확인한다. 답에 쓸 조문이 바뀐 조문이면 article로 최신 전문을 읽고 그 내용을 근거로 쓴다. 앱 원문의 옛 문구를 현행처럼 쓰지 않는다.
+- 이 도구의 결과가 위 [파일 기준일 이후 변경사항]이나 원문 기준일 안내와 다르면 이 도구의 결과를 따른다. 예고로 안내된 내용이 시행본으로 수집돼 있으면 확정된 것으로 답한다.
+- 수집본 조문에는 조각 ID가 없다. **근거**에 「규정명」 제○조 — 요지 형식으로 쓰고 끝에 조각 ID 대신 "(법무포털 수집본, ○ 시행)"을 붙인다. 바뀌지 않은 조문은 지금처럼 앱 원문의 조각 ID를 붙인다.
+- 시행 전 개정은 시행일을 밝히고, 현재 적용되는 내용과 나눠 쓴다. **적용 시점**에는 최신 부칙의 적용례와 경과조치를 반영한다.
+- 별표 본문은 수집본에 없다. 별표가 개정됐는데 앱 원문(KQA)이 이전 판이면 그 사실을 밝히고 KRX 법무포털 확인을 권한다.
+- 앱 원문과 같으면 답변에 따로 쓰지 않는다.
 ` : ""}
 [답변 형식] 한국어 Markdown. 모든 문장은 반드시 "~습니다/~입니다" 경어체로 끝낸다(결론·근거·목록 항목·표 아래 설명 모두). "~다/~한다/~이다", "~함/~임" 같은 평서체·개조식 종결은 쓰지 않는다(표 칸 안의 짧은 명사구만 예외). 원문을 인용할 때도 설명 문장은 경어체로 쓴다. 휴대폰 화면 기준으로 간결하게. 답변은 처음에 결론만 보이고 나머지는 접혀 있으니 결론만 읽어도 답이 되게 쓴다. 서론·질문 반복·맺음말 없이. 도구를 호출하는 동안에는 계획·메모 문장을 쓰지 않고, 최종 답변은 반드시 **결론**으로 시작한다.
 - 항목 제목은 줄 맨 앞에 **결론**, **근거**, **적용 시점**, **실무 참고**, **쟁점**처럼 굵게만 쓰고, 콜론 뒤에 한 문단을 쓰거나 다음 줄부터 목록을 쓴다. 이 밖의 굵은 제목이나 #제목은 만들지 않는다(실사 질문은 [실사 질문]의 항목을 쓴다). 목록 항목은 1~2문장으로 짧게.
@@ -1764,6 +1772,96 @@ const lawxTool = setStatus => ({ name: "lookup_law",
     return { ...head, articleCount: arts.filter(a => a.k === "art").length, toc: toc.slice(0, 12000), hint:"article 또는 query로 다시 호출해 조문을 읽는다" };
   } });
 
+/* ---------- 개정 확인(설치형 웹앱 전용) ----------
+ * 수집 저장소(krx-rule-feed)의 목록과 규정 보기 화면 전문(data/full/<번호>_<시행일>.html.gz)을 답변할 때 읽는다.
+ * 전문이 없는 규정은 목록에 든 "이번에 바뀐 조문"과 부칙만 읽는다. 별표 본문은 수집분에 글자로 들어 있지 않다. */
+const REV_ON = () => LAWX_ON() && !!FEED;
+const revNz = s => String(s || "").replace(/\(.*?\)/g, "").replace(/별표.*$/, "").replace(/[\s「」·ㆍ]/g, "");
+const revISO = d => { const m = /^(\d{4})[.\-]\s*(\d{1,2})[.\-]\s*(\d{1,2})/.exec(String(d || "")); return m ? `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}` : ""; };
+/* 그 규정의 수집분을 시행일이 늦은 것부터. 시행일이 정해지지 않은 것(9999년이나 빈 날짜)은 뺀다 */
+function revItems(title){ const k = revNz(title); if (!FEED || !k) return [];
+  const its = FEED.items.filter(i => i.kind === "recent" && revNz(i.title) === k && /^20\d\d-/.test(i.date || ""));
+  for (const [t, w] of Object.entries(FEED_WATCH || {})) if (revNz(t) === k && w && /^20\d\d-/.test(w.date || "") && !its.some(i => i.date >= w.date)) its.push({ kind:"recent", id:w.id, title:t, date:w.date, history:[], changes:[], buchik:"" });
+  return its.sort((a, b) => b.date.localeCompare(a.date)); }
+const revNotices = title => { const k = revNz(title); return !FEED || !k ? [] : FEED.items.filter(i => i.kind === "notice" && revNz(i.title).includes(k) && !(revNz(i.title).includes(k + "시행세칙") && !k.endsWith("시행세칙"))).sort((a, b) => b.date.localeCompare(a.date)); };
+/* 앱 원문보다 늦게 시행되는 수집분 */
+function revNewer(docId){ const d = DOCMAP[docId]; if (!d || !REV_ON()) return []; const base = revISO(d.base); return base ? revItems(d.full).filter(i => i.date > base) : []; }
+/* 조문을 돌려줄 때 그 원문에 더 새로운 개정이 있으면 함께 알린다 */
+function revHint(docIds, labels = []){
+  const out = [];
+  for (const id of new Set(docIds)){ const nw = revNewer(id); if (!nw.length) continue; const d = DOCMAP[id];
+    const keys = new Set(nw.flatMap(i => (i.changes || []).map(c => artKey(c.label))).filter(Boolean));
+    const hit = [...new Set(labels.map(artKey))].filter(k => k && keys.has(k));
+    out.push(`${id}(앱 기준일 ${d.base})보다 새로운 개정이 수집돼 있다: ${nw.map(i => `${i.date} 시행${i.date > todayISO() ? "(아직 시행 전)" : ""}`).join(", ")}.${hit.length ? ` 지금 읽은 ${hit.join(", ")}이(가) 바뀐 조문이다.` : ""} check_revision으로 확인한 뒤 답한다.`); }
+  return out.length ? { revision: out } : {};
+}
+const revCache = new Map();
+function revText(nodes){
+  let s = ""; const walk = n => { if (n.nodeType === 3){ s += n.data.replace(/\s+/g, " "); return; } if (n.nodeType !== 1) return;
+    const t = n.tagName; if (t === "BR"){ s += "\n"; return; } if (/^(SCRIPT|STYLE|IMG)$/.test(t)) return;
+    if (t === "TR"){ s += "\n| " + [...n.children].map(c => c.textContent.replace(/\s+/g, " ").trim()).join(" | ") + " |"; return; }
+    const blk = /^(DIV|P|TABLE|LI|H\d)$/.test(t); if (blk) s += "\n"; n.childNodes.forEach(walk); if (blk) s += "\n"; };
+  nodes.forEach(walk); return s.replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{2,}/g, "\n").trim();
+}
+/* 규정 보기 화면 → { arts:[{label,text}], buchik:[{label,text}], annex:[제목] } */
+function revParse(html){
+  const doc = new DOMParser().parseFromString(html, "text/html"), arts = [], buchik = [], annex = [];
+  for (const el of doc.querySelectorAll("div.Mjo")){ const st = el.querySelector("strong"); if (!st) continue; const label = st.textContent.replace(/\s+/g, " ").trim(); if (!artKey(label)) continue; arts.push({ label, text: revText([el]) }); }
+  for (const p of doc.querySelectorAll("p.buchik_title")){ const label = p.textContent.replace(/\s+/g, " ").trim(); if (!/^부칙/.test(label)) continue;
+    const ns = []; for (let n = p.nextElementSibling; n && !n.matches("p.buchik_title,p.byulText"); n = n.nextElementSibling) ns.push(n); buchik.push({ label, text: revText(ns) }); }
+  for (const p of doc.querySelectorAll("p.byulText")) annex.push(p.textContent.replace(/\s+/g, " ").trim());
+  return { arts, buchik, annex };
+}
+/* 전문이 없거나 받지 못하면 null. 목록에 있는 바뀐 조문으로 대신한다 */
+async function revFull(item){
+  const w = FEED_WATCH && FEED_WATCH[item.title], name = `${item.id}_${item.date}.html.gz`, key = w && w.id === item.id ? w.file : name;
+  if (revCache.has(key)) return revCache.get(key);
+  try{
+    const r = await fetch(FEED_URL + "full/" + key); if (!r.ok) return null;
+    const buf = await r.arrayBuffer(), b = new Uint8Array(buf), gz = b[0] === 0x1f && b[1] === 0x8b;
+    const html = gz ? await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).text() : new TextDecoder().decode(buf);
+    const out = revParse(html); if (!out.arts.length) return null;
+    revCache.set(key, out); if (revCache.size > 4) revCache.delete(revCache.keys().next().value); return out;
+  }catch(e){ return null; }
+}
+const revTool = setStatus => ({ name: "check_revision",
+  description: "KRX 법무포털에서 수집한 최신 개정 전문과 개정예고로 거래소 규정(코스닥 상장규정, 시행세칙, 공시규정, 업무규정, 시장감시규정, 전문평가제도 운영지침, 유가증권시장 규정 등)이 앱 원문 이후 바뀌었는지 확인한다. rule만 주면 개정일, 앱 원문과의 차이, 바뀐 조문 목록, 최신 부칙, 진행 중인 예고를 돌려준다. article을 주면 그 조문의 최신 전문을 돌려준다. article에 \"부칙\"을 넣으면 최근 부칙 전문을 돌려준다. 법령(법률, 시행령, 금융위 고시)은 확인할 수 없다.",
+  inputSchema: { type:"object", properties:{
+    rule:{ type:"string", description:"원문 ID(예: \"KQ\", \"KQS\", \"KD\") 또는 정식 규정명(예: \"코스닥시장 상장규정 시행세칙\")" },
+    article:{ type:"string", description:"조문 번호(선택). 예: \"제53조\", \"제60조의2\", \"부칙\"" } }, required:["rule"] },
+  async execute(inp){
+    const raw = String(inp.rule || "").trim(); if (!raw) throw new Error("rule이 비어 있습니다");
+    const d = DOCMAP[raw] || DOCS.find(x => revNz(x.full) === revNz(raw)) || null, title = d ? d.full.replace(/\s*(별표)?\(.*\)$/, "").trim() : raw;
+    const artIn = String(inp.article || "").trim(), ak = artIn ? artKey(artIn) : null;
+    setStatus(`개정 확인: ${title}${ak ? " " + ak : ""}`);
+    const its = revItems(title), nts = revNotices(title), today = todayISO();
+    const head = { source:"KRX 법무포털 수집본", rule:title, checkedAt: FEED_ST && FEED_ST.checked_at ? FEED_ST.checked_at.slice(0, 10) : "" };
+    if (feedAge() > FEED_STALE) head.warning = `수집이 ${feedAge()}일째 멈춰 있어 그 뒤의 개정은 알 수 없다. 답변에 이 사실을 밝힌다.`;
+    const notices = nts.slice(0, 3).map(n => ({ title:n.title, posted:n.date, opinionDue:n.due || "", points:n.points || [], body:String(n.body || "").slice(0, 1500), ...(its.some(i => i.date > n.date || ((i.history || [])[0] || {}).date > n.date) ? { note:"이 예고 뒤에 시행되는 개정이 수집돼 있다. 확정되었을 수 있으니 수집된 조문을 따른다" } : {}) }));
+    if (!its.length) return { ...head, found:false, notices, hint: `수집된 개정 전문이 없다. ${d ? `앱 원문(기준일 ${d.base})을 근거로 쓰되 이 도구로는 이후 개정 여부를 확인할 수 없다.` : "앱에 없는 규정이면 \"(원문 미확인)\"으로 답한다."}` };
+    /* 오늘 시행 중인 판을 우선하고, 시행 예정판이 따로 있으면 함께 알린다 */
+    const cur = its.find(i => i.date <= today) || null, next = its.filter(i => i.date > today), main = cur || next[next.length - 1];
+    const ed = i => { const h = (i.history || [])[0] || {}; return { effective:i.date, status: i.date > today ? "아직 시행 전" : "시행 중", type:h.type || "", no:h.no || "", changed:(i.changes || []).map(c => c.label) }; };
+    const docs = DOCS.filter(x => revNz(x.full) === revNz(title)).map(x => { const b = revISO(x.base); return { id:x.id, base:x.base, vsCollected: !b ? "앱 기준일을 비교할 수 없음" : b >= its[0].date ? "앱 원문이 수집본과 같거나 더 새롭다. 앱 원문을 근거로 쓴다" : b >= main.date ? "현재 시행 중인 판은 앱 원문에 반영돼 있고, 시행 예정 개정만 반영되지 않았다" : "앱 원문이 이전 판이다. 바뀐 조문은 수집본을 근거로 쓴다" }; });
+    const base = { ...head, found:true, appDocs:docs, editions:[...next, ...(cur ? [cur] : [])].map(ed) };
+    const take = (list, budget) => { const out = []; for (const a of list){ const t = a.text.slice(0, Math.max(0, budget)); budget -= t.length; out.push({ ...a, text:t, ...(t.length < a.text.length ? { cut:true } : {}) }); if (budget <= 0) break; } return out; };
+    const targets = [...new Set([main, ...next])].slice(0, 2);
+    if (/^부칙/.test(artIn)){ const out = [];
+      for (const i of targets){ const f = await revFull(i); if (f && f.buchik.length) out.push(...f.buchik.slice(-3).reverse().map(x => ({ effective:i.date, ...x }))); else if (i.buchik) out.push({ effective:i.date, label:"최신 부칙", text:i.buchik }); }
+      if (!out.length) throw new Error(`「${title}」의 부칙이 수집돼 있지 않습니다. 앱 원문의 부칙을 찾으세요.`);
+      return { ...base, articles: take(out, 14000) }; }
+    if (artIn){ if (/별표|별지/.test(artIn)) throw new Error("별표와 서식의 본문은 수집분에 글자로 들어 있지 않습니다. 앱 원문(KQA 등)을 쓰고, 부칙에서 별표 개정 여부를 확인해 답변에 밝히세요.");
+      if (!ak) throw new Error("조문 번호 형식이 아닙니다: " + artIn);
+      const out = []; let miss = false;
+      for (const i of targets){ const f = await revFull(i), chg = (i.changes || []).filter(c => artKey(c.label) === ak);
+        const a = f ? f.arts.filter(x => artKey(x.label) === ak) : chg; if (!f && !chg.length) miss = true;
+        for (const x of a) out.push({ effective:i.date, status: i.date > today ? "아직 시행 전" : "시행 중", changedInThisEdition: chg.length > 0, label:x.label, text:x.text }); }
+      if (!out.length) throw new Error(miss ? `「${title}」 ${ak}은(는) 이번 개정에서 바뀐 조문 목록에 없고 전문도 수집돼 있지 않습니다. 앱 원문을 쓰세요.` : `「${title}」에 ${ak}이(가) 없습니다.`);
+      return { ...base, articles: take(out, 20000) }; }
+    const f = await revFull(main), bu = f && f.buchik.length ? f.buchik[f.buchik.length - 1].text : main.buchik || "";
+    return { ...base, latestBuchik: bu.slice(0, 5000), annexes: f ? f.annex.slice(0, 40) : [], notices, hint:"바뀐 조문이 답과 관련되면 article로 다시 호출해 전문을 읽는다" };
+  } });
+
 const TOOLS = (seen, setStatus) => [
   { name: "search_rules",
     description: "코스닥 관련 원문에서 관련 조문·부칙·실무가이드 단락·심사 사례를 관련도 순으로 찾는다. 여러 검색어를 한 번에 넣을 수 있다. 각 결과는 조각 ID, 원문 ID, 조문 표시, 위치, 발췌를 돌려준다.",
@@ -1781,14 +1879,15 @@ const TOOLS = (seen, setStatus) => [
       const kind = ["art","buchik","guide","case","gl","dd"].includes(inp.kind) ? inp.kind : "all";
       const results = qs.map(q => ({ query:q, hits: search(q, { docs, kind, k }).map(c => { seen.add(c.id);
         return { id:c.id, doc:c.d, label:c.a, path:c.x || "", kind:c.k, excerpt: snippet(c, q, 650) }; }) }));
-      return { results };
+      const all = results.flatMap(r => r.hits);
+      return { results, ...revHint(all.map(h => h.doc), all.map(h => h.label)) };
     } },
   { name: "get_article",
     description: "원문 ID와 조문 번호로 조문 전문을 가져온다. 긴 조문은 여러 조각으로 나뉘어 함께 돌아온다. 예: doc \"KQS\", article \"제28조\" 또는 \"제5-2조\" 또는 \"제85조의2\". 별표는 doc \"KQA\"(상장세칙 별표)·\"SME\"·\"EV\"(전문평가 별표 1~3), article \"별표 6\" 형식.",
     inputSchema: { type:"object", properties:{ doc:{type:"string"}, article:{type:"string"} }, required:["doc","article"] },
     execute(inp){
       const d = String(inp.doc || ""); const bm = /별표\s*(\d+)/.exec(String(inp.article || ""));
-      if (bm && DOCMAP[d]){ const cs = CH.filter(c => c.d === d && c.a.startsWith(`별표 ${bm[1]}(`)); if (cs.length){ cs.forEach(c => seen.add(c.id)); setStatus(`조문 열람: ${docName(d)} 별표 ${bm[1]}`); return { doc:d, docName: DOCMAP[d].full, base: DOCMAP[d].base, chunks: cs.map(c => ({ id:c.id, label:c.a, path:c.x||"", text:c.t.slice(0, 26000) })) }; } }
+      if (bm && DOCMAP[d]){ const cs = CH.filter(c => c.d === d && c.a.startsWith(`별표 ${bm[1]}(`)); if (cs.length){ cs.forEach(c => seen.add(c.id)); setStatus(`조문 열람: ${docName(d)} 별표 ${bm[1]}`); return { doc:d, docName: DOCMAP[d].full, base: DOCMAP[d].base, chunks: cs.map(c => ({ id:c.id, label:c.a, path:c.x||"", text:c.t.slice(0, 26000) })), ...revHint([d]) }; } }
       const ak = artKey(String(inp.article || ""));
       if (!DOCMAP[d]) throw new Error("알 수 없는 원문 ID: " + d);
       if (!ak) throw new Error("조문 번호 형식이 아닙니다: " + inp.article);
@@ -1797,7 +1896,7 @@ const TOOLS = (seen, setStatus) => [
       if (!cs.length) throw new Error(`${d}에 ${ak}이(가) 없습니다. search_rules로 찾아보세요.`);
       let budget = 26000; const out = [];
       for (const c of cs){ seen.add(c.id); const t = c.t.slice(0, budget); budget -= t.length; out.push({ id:c.id, label:c.a, path:c.x||"", text:t }); if (budget <= 0) break; }
-      return { doc:d, docName: DOCMAP[d].full, base: DOCMAP[d].base, chunks: out };
+      return { doc:d, docName: DOCMAP[d].full, base: DOCMAP[d].base, chunks: out, ...revHint([d], [ak]) };
     } },
   { name: "read_chunks",
     description: "검색 결과의 조각 ID(예: c163)로 전문을 읽는다. 한 번에 최대 4개.",
@@ -1809,9 +1908,10 @@ const TOOLS = (seen, setStatus) => [
         seen.add(c.id); const t = c.t.slice(0, Math.max(0, budget)); budget -= t.length;
         out.push({ id:c.id, doc:c.d, docName:DOCMAP[c.d].full, label:c.a, path:c.x||"", text:t }); }
       setStatus(`조문 열람: ${out.filter(o => !o.error).map(o => shortLabel(byId(o.id))).join(", ")}`);
-      return { chunks: out };
+      const ok = out.filter(o => !o.error); return { chunks: out, ...revHint(ok.map(o => o.doc), ok.map(o => o.label)) };
     } },
-  ...(LAWX_ON() ? [lawxTool(setStatus)] : [])
+  ...(LAWX_ON() ? [lawxTool(setStatus)] : []),
+  ...(REV_ON() ? [revTool(setStatus)] : [])
 ];
 
 marked.setOptions({ gfm:true, breaks:false });
@@ -2374,6 +2474,7 @@ async function ask(q){
     else if (finished && revealDone){ const r = revealDone; revealDone = null; r(); } };
   const kick = () => { if (RM){ turn.a = full; turn.seen = [...seen]; updateLive(); if (finished && revealDone){ const r = revealDone; revealDone = null; r(); } return; } if (!raf) raf = requestAnimationFrame(tick); };
   try{
+    await freshFeed(); if (ctl.signal.aborted) throw Object.assign(new Error("cancelled"), { code:"cancelled" });
     const res = await sampleFn([{ role:"user", content: RULES() }, ...hist, { role:"user", content: `${q}\n\n(답변 형식 상기: **결론**부터 쓰고, 모든 문장은 "~습니다/~입니다" 경어체로 끝낼 것.)` }], {
       signal: ctl.signal, tools: TOOLS(seen, setStatus), modelTier: mode,
       onText: ({ text }) => { const f = liveText(text); if (f.length >= full.length) full = f; kick(); }
@@ -2722,13 +2823,17 @@ const FEED_STALE = 7; // 마지막 확인 뒤 이 날수를 넘기면 수집 중
 const feedAge = () => { const t = FEED_ST && Date.parse(FEED_ST.checked_at); return t ? Math.floor((Date.now() - t) / 864e5) : 0; };
 const FEED_URL = "https://raw.githubusercontent.com/schung-pixel/krx-rule-feed/main/data/";
 const FEED_PAGE = "https://github.com/schung-pixel/krx-rule-feed";
-let FEED = store.get("kqa-feed", null), FEED_ST = store.get("kqa-feed-st", null), feedErr = false, feedAll = !!store.get("kqa-feed-all", false);
-async function loadFeed(){
+let FEED = store.get("kqa-feed", null), FEED_WATCH = store.get("kqa-feed-watch", null), feedAt = 0, feedP = null, FEED_ST = store.get("kqa-feed-st", null), feedErr = false, feedAll = !!store.get("kqa-feed-all", false);
+/* 앱을 켜 둔 채 오래 지났으면 질문하기 전에 다시 받는다. 느리면 3초만 기다리고 저장된 목록을 쓴다 */
+function freshFeed(){ if (!LAWX_ON() || Date.now() - feedAt < 6 * 3600e3) return Promise.resolve(); return Promise.race([feedP || loadFeed(), new Promise(r => setTimeout(r, 3000))]); }
+function loadFeed(){ return feedP = loadFeed0().finally(() => { feedP = null; }); }
+async function loadFeed0(){
   try{
-    const [a, b] = await Promise.all([fetch(FEED_URL + "krx_rules.json", { cache:"no-cache" }), fetch(FEED_URL + "status.json", { cache:"no-cache" })]);
+    const [a, b, w] = await Promise.all([fetch(FEED_URL + "krx_rules.json", { cache:"no-cache" }), fetch(FEED_URL + "status.json", { cache:"no-cache" }), fetch(FEED_URL + "watch.json", { cache:"no-cache" }).catch(() => null)]);
     if (!a.ok) throw new Error(a.status);
     const j = await a.json(); if (!j || !Array.isArray(j.items)) throw new Error("형식");
-    FEED = j; store.set("kqa-feed", j); feedErr = false;
+    FEED = j; feedAt = Date.now(); store.set("kqa-feed", j); feedErr = false;
+    if (w && w.ok){ try{ FEED_WATCH = await w.json(); store.set("kqa-feed-watch", FEED_WATCH); }catch(e){} }
     if (b.ok){ FEED_ST = await b.json(); store.set("kqa-feed-st", FEED_ST); }
   }catch(e){ feedErr = true; }
   if (tab === "notice") renderNotice();
